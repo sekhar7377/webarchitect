@@ -9,10 +9,16 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const agent = readFileSync(join(root, "agent/webarchitect.md"), "utf8").trim();
 const skill = readFileSync(join(root, "skills/future-web-architecture-directory/SKILL.md"), "utf8").trim();
+const knowledge = readFileSync(join(root, "knowledge/future-web-architecture-2026-2030.md"), "utf8").trim();
+// In installed projects the reference files live in .webarchitect/ (Claude Code: the directory also as a skill)
+const localize = (s, dirPath = ".webarchitect/future-web-architecture-directory.md") => s
+  .replaceAll("knowledge/future-web-architecture-2026-2030.md", ".webarchitect/future-web-architecture-2026-2030.md")
+  .replaceAll("skills/future-web-architecture-directory/SKILL.md", dirPath);
 const desc = "Principal Future-Web Systems Architect: designs dual-stack (human + AI-agent) website architectures for 2026–2030 and writes copy-paste briefs for builder agents. Use for any new website, redesign, client brief or web tech-stack decision.";
 
 const out = (p, s) => { const f = join(root, "adapters", p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, s.trimStart() + "\n"); };
-const skillRef = "Load the technology catalog in `.webarchitect/future-web-architecture-directory.md` (installed next to this file) before prescribing any stack.";
+const skillRef = "Before prescribing any stack, read `.webarchitect/future-web-architecture-2026-2030.md` (primary knowledge base) and `.webarchitect/future-web-architecture-directory.md` (companion catalog), both installed with this file.";
+const a = localize(agent);
 
 // Generic AGENTS.md (Codex, Antigravity, Jules, Amp, Zed... any tool that reads AGENTS.md)
 out("AGENTS.md", `
@@ -21,8 +27,9 @@ out("AGENTS.md", `
 When the user asks to plan, architect, redesign or choose a stack for a website, act as **@WebArchitect** below.
 ${skillRef}
 
-${agent}
+${a}
 `);
+out(".webarchitect/future-web-architecture-2026-2030.md", knowledge);
 out(".webarchitect/future-web-architecture-directory.md", skill);
 
 // Claude Code: subagent + skill
@@ -32,7 +39,7 @@ name: webarchitect
 description: ${desc}
 ---
 
-${agent.replace("skills/future-web-architecture-directory/SKILL.md", ".claude/skills/future-web-architecture-directory/SKILL.md")}
+${localize(agent, ".claude/skills/future-web-architecture-directory/SKILL.md")}
 `);
 out(".claude/skills/future-web-architecture-directory/SKILL.md", skill);
 
@@ -45,7 +52,7 @@ description: ${desc}
 
 ${skillRef}
 
-${agent}
+${a}
 `);
 
 // Cursor: project rule
@@ -57,6 +64,6 @@ alwaysApply: false
 
 ${skillRef}
 
-${agent}
+${a}
 `);
 console.log("adapters written to adapters/");

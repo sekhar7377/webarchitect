@@ -18,8 +18,10 @@ p.stdout.on("data", (d) => {
   while ((i = buf.indexOf("\n")) >= 0) { const m = JSON.parse(buf.slice(0, i)); buf = buf.slice(i + 1); got[m.id] = m; }
   if (Object.keys(got).length >= 4) {
     const ok = got[1].result?.serverInfo?.name === "webarchitect"
-      && got[2].result?.tools?.length === 2
+      && got[2].result?.tools?.length === 3
       && got[3].result?.content?.[0]?.text.includes("Future-Web Architecture Package")
+      && got[3].result.content[0].text.includes("The 7 Non-Negotiable Laws")
+      && got[3].result.content[0].text.includes("Lethal Trifecta isolation")
       && got[3].result.content[0].text.includes("film studio")
       && got[4].result?.contents?.[0]?.text.includes("Maturity Tiers");
     console.log(ok ? "PASS: handshake, tools/list, tools/call, resources/read" : "FAIL: " + JSON.stringify(got).slice(0, 400));
