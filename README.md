@@ -36,7 +36,10 @@ Add this server to your tool's MCP config:
 }
 ```
 - **Antigravity:** Agent panel → `…` → MCP Servers → Manage → *View raw config*, paste the entry.
-- **Claude Code:** `claude mcp add webarchitect -- npx -y github:sekhar7377/webarchitect`
+- **Claude Code:** `claude mcp add --scope user webarchitect -- npx -y github:sekhar7377/webarchitect`
+  (Windows PowerShell eats the `--`; use `claude mcp add-json --scope user webarchitect '{\"command\":\"npx\",\"args\":[\"-y\",\"github:sekhar7377/webarchitect\"]}'`)
+- **Claude desktop app:** Settings → Developer → Edit Config, add the `mcpServers` entry above to `claude_desktop_config.json`, restart the app.
+- **claude.ai (web):** create a Project, paste `agent/webarchitect.md` into the project instructions and upload the directory `SKILL.md` as project knowledge.
 - **Codex:** `codex mcp add webarchitect -- npx -y github:sekhar7377/webarchitect`
 - **Cursor:** Settings → MCP → Add, or `.cursor/mcp.json`.
 
