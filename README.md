@@ -43,12 +43,36 @@ Add this server to your tool's MCP config:
 - **Codex:** `codex mcp add webarchitect -- npx -y github:sekhar7377/webarchitect`
 - **Cursor:** Settings → MCP → Add, or `.cursor/mcp.json`.
 
-It exposes the tool `webarchitect` (send your brief), `webarchitect_knowledge`, `webarchitect_directory`, a `webarchitect` prompt, and three resources (`webarchitect://agent`, `webarchitect://knowledge`, `webarchitect://directory`).
+It exposes the tools `webarchitect` (send your brief), `webarchitect_squad` (forge / kinetic / vanguard), `webarchitect_knowledge`, `webarchitect_directory`, a `webarchitect` prompt, and resources for the agent, knowledge base, directory and both templates.
 
 ---
 
+## The Future-Web Engineering Squad
+
+| Step | Agent | Does | Hands off |
+|---|---|---|---|
+| 1 | **@WebArchitect** ([`agent/webarchitect.md`](agent/webarchitect.md)) | Turns the brief into the 6-section Architecture Package; on greenfield projects fills [`templates/DESIGN.md`](templates/DESIGN.md) and [`templates/AGENTS.md`](templates/AGENTS.md) | Dispatch briefs → @Forge and @Kinetic; Verification Contract → @Vanguard |
+| 2 | **@Forge** ([`agent/forge.md`](agent/forge.md)) | Frontend, Interop 2026 UI, the agent layer (Markdown negotiation, `llms.txt`, `agents.md`, `.well-known`, JSON-LD, WebMCP) and commerce | **Build Manifest** → @Vanguard |
+| 3 | **@Kinetic** ([`agent/kinetic.md`](agent/kinetic.md)) | WebGPU / Three.js TSL / Gaussian Splatting / HTML-in-Canvas / `<model>`, motion and code-video, under strict budgets | **Spatial & Motion Verification Packet** → @Vanguard |
+| 4 | **@Vanguard** ([`agent/vanguard.md`](agent/vanguard.md)) | Independent 5-gate audit: agent-readiness, design/a11y/fallbacks, performance, STRIDE + Lethal Trifecta, diff-vs-summary | **APPROVED** or **BLOCKED** with exact repro → back to the builder |
+
+Builders never certify their own work; only @Vanguard approves.
+
+### Quick start
+**Claude Code** (after `npx -y github:sekhar7377/webarchitect init`, which installs all four as subagents):
+```text
+Use the webarchitect subagent: architect <your site>.
+Then use the forge and kinetic subagents with their briefs,
+and finally the vanguard subagent with the Verification Contract and Build Manifests.
+```
+Via MCP (any tool): call `webarchitect` with your brief, then `webarchitect_squad` with `agent: forge | kinetic | vanguard` and that agent's brief.
+
+**agentes.chat:** create four agents (WebArchitect, Forge, Kinetic, Vanguard), paste each file from `agent/` (without the `---` header) as its instructions, give WebArchitect the knowledge file, and put all four in one group conversation: post the brief to @WebArchitect, forward its briefs to @Forge / @Kinetic, and their manifests to @Vanguard.
+
 ## What's inside
 - [`agent/webarchitect.md`](agent/webarchitect.md): the agent: role, source-of-truth rules, 7 operating principles, intake rules, the 6-section output contract, done state, and public-agent security rules.
+- [`agent/forge.md`](agent/forge.md), [`agent/kinetic.md`](agent/kinetic.md), [`agent/vanguard.md`](agent/vanguard.md): the squad (builders and independent reviewer).
+- [`templates/DESIGN.md`](templates/DESIGN.md), [`templates/AGENTS.md`](templates/AGENTS.md): project templates WebArchitect fills at the start of every greenfield project.
 - [`knowledge/future-web-architecture-2026-2030.md`](knowledge/future-web-architecture-2026-2030.md): **the primary knowledge base**: late-2026 market and infrastructure signals, the 7 laws of the 2026–2030 web, a standards dossier across major platforms, frontier practitioner consensus, the 6-layer dual-stack architecture, the 3-file repo standard (`AGENTS.md`, `DESIGN.md`, `CLAUDE.md`/`SKILL.md`), agentic security, and a scenario-to-stack matrix with public benchmarks.
 - [`skills/future-web-architecture-directory/SKILL.md`](skills/future-web-architecture-directory/SKILL.md): the technology directory, every item labelled **T1** (ship today), **T2** (progressive enhancement, with fallback) or **T3** (2027–2030 horizon), plus a **verification rule**: fast-moving items must be checked against primary sources before they go into a client deliverable.
 
@@ -65,7 +89,7 @@ The six sections of every package:
 node scripts/build.mjs   # regenerate adapters/ from agent/ and skills/
 node scripts/test.mjs    # MCP smoke test
 ```
-Edit only `agent/`, `knowledge/` and `skills/`; the adapters are generated.
+Edit only `agent/`, `knowledge/`, `skills/` and `templates/`; the adapters are generated.
 
 ## Public Agent Security Notice
 WebArchitect is a public, advisory agent. It is instructed to:

@@ -11,20 +11,23 @@ const msgs = [
   { jsonrpc: "2.0", id: 2, method: "tools/list" },
   { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "webarchitect", arguments: { brief: "A portfolio site for a film studio" } } },
   { jsonrpc: "2.0", id: 4, method: "resources/read", params: { uri: "webarchitect://directory" } },
+  { jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "webarchitect_squad", arguments: { agent: "vanguard" } } },
 ];
 let buf = "", got = {};
 p.stdout.on("data", (d) => {
   buf += d; let i;
   while ((i = buf.indexOf("\n")) >= 0) { const m = JSON.parse(buf.slice(0, i)); buf = buf.slice(i + 1); got[m.id] = m; }
-  if (Object.keys(got).length >= 4) {
+  if (Object.keys(got).length >= 5) {
     const ok = got[1].result?.serverInfo?.name === "webarchitect"
-      && got[2].result?.tools?.length === 3
+      && got[2].result?.tools?.length === 4
+      && got[5].result?.content?.[0]?.text.includes("Gate 5: Diff-vs-Summary Reconciliation")
+      && got[3].result?.content?.[0]?.text.includes("project-design-system")
       && got[3].result?.content?.[0]?.text.includes("Future-Web Architecture Package")
       && got[3].result.content[0].text.includes("The 7 Non-Negotiable Laws")
       && got[3].result.content[0].text.includes("Lethal Trifecta isolation")
       && got[3].result.content[0].text.includes("film studio")
       && got[4].result?.contents?.[0]?.text.includes("Maturity Tiers");
-    console.log(ok ? "PASS: handshake, tools/list, tools/call, resources/read" : "FAIL: " + JSON.stringify(got).slice(0, 400));
+    console.log(ok ? "PASS: handshake, tools/list, webarchitect, squad, resources/read" : "FAIL: " + JSON.stringify(got).slice(0, 400));
     p.kill(); process.exit(ok ? 0 : 1);
   }
 });
