@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebArchitect — a future-web architect agent for your coding tools</title>
+<meta name="description" content="WebArchitect designs dual-stack (human + AI-agent) website architectures for 2026–2030 and writes briefs for builder agents. Works in Claude Code, Codex, Antigravity, Cursor and any MCP client.">
+<meta property="og:title" content="WebArchitect">
+<meta property="og:description" content="A Principal Future-Web Systems Architect agent. One line to install in Claude Code, Codex, Antigravity or Cursor.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b0b0c;--panel:#141416;--line:#26262a;--ink:#f3f1ec;--mute:#9b988f;--acc:#e8b04a;--acc2:#7fd1c1;
+        --serif:"Instrument Serif",Georgia,serif;--sans:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:14px;color:var(--mute)}
+  nav b{color:var(--ink);font-weight:600;letter-spacing:.02em}
+  nav a{text-decoration:none;margin-left:22px}nav a:hover{color:var(--ink)}
+  .hero{padding:96px 0 72px;border-bottom:1px solid var(--line)}
+  .eyebrow{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+  h1{font:400 clamp(44px,8vw,96px)/1 var(--serif);letter-spacing:-.01em;margin:22px 0 26px;max-width:14ch}
+  h1 i{color:var(--acc)}
+  .lede{font-size:clamp(17px,2vw,20px);color:#cfcbc2;max-width:60ch}
+  .cmd{margin-top:38px;display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 14px 14px 18px;max-width:640px}
+  .cmd code{font:14px var(--mono);color:var(--ink);flex:1;overflow-x:auto;white-space:nowrap}
+  .cmd code span{color:var(--mute)}
+  button.copy{font:500 12px var(--sans);background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:8px 12px;cursor:pointer;flex:none}
+  button.copy:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+  .tools{margin-top:18px;font-size:14px;color:var(--mute)}
+  section{padding:84px 0;border-bottom:1px solid var(--line)}
+  h2{font:400 clamp(32px,4.5vw,52px)/1.05 var(--serif);margin-bottom:14px}
+  .sub{color:var(--mute);max-width:62ch;margin-bottom:40px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .cell{background:var(--bg);padding:26px}
+  .cell .n{font:500 12px var(--mono);color:var(--acc)}
+  .cell h3{font:600 17px/1.3 var(--sans);margin:10px 0 8px}
+  .cell p{font-size:14.5px;color:#bdb9b0}
+  .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .tier{border:1px solid var(--line);border-radius:14px;padding:24px}
+  .tier .tag{display:inline-block;font:500 12px var(--mono);padding:4px 10px;border-radius:99px;border:1px solid currentColor}
+  .t1{color:var(--acc2)}.t2{color:var(--acc)}.t3{color:#c9a7ff}
+  .tier h3{font:400 26px/1.1 var(--serif);color:var(--ink);margin:14px 0 6px}
+  .tier p{font-size:14.5px;color:#bdb9b0}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+  .tabs button{font:500 14px var(--sans);background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer}
+  .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  pre{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;overflow-x:auto;font:13.5px/1.6 var(--mono);color:#e7e3da;position:relative}
+  pre .copy{position:absolute;top:12px;right:12px}
+  .panel p.note{font-size:14px;color:var(--mute);margin-top:12px}
+  footer{padding:40px 0 56px;color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Main"><b>WebArchitect</b><div><a href="#install">Install</a><a href="#package">What you get</a><a href="https://github.com/sekhar7377/webarchitect">GitHub</a></div></nav>
+
+  <header class="hero">
+    <p class="eyebrow">Open-source agent · MIT</p>
+    <h1>Architect websites for humans <i>and</i> the agents.</h1>
+    <p class="lede">WebArchitect is a principal-level web architect you can drop into any coding tool. Give it a brief; it returns a full blueprint for the 2026–2030 web: the human experience, the AI-agent layer, the right 3D and motion stack, briefs for your builder agents, and a QA contract.</p>
+    <div class="cmd"><code><span>$</span> npx -y github:sekhar7377/webarchitect init</code><button class="copy" data-copy="npx -y github:sekhar7377/webarchitect init">Copy</button></div>
+    <p class="tools">Works in Claude Code · Codex · Google Antigravity · Cursor · any MCP client. No API key, no dependencies.</p>
+  </header>
+
+  <section id="package">
+    <h2 class="reveal">Six sections. Every time.</h2>
+    <p class="sub reveal">Each brief comes back as a Future-Web Architecture Package that a team, or a swarm of coding agents, can build from directly.</p>
+    <div class="grid reveal">
+      <div class="cell"><span class="n">01</span><h3>Verdict & dual-stack map</h3><p>Site archetype, why humans visit vs. what agents automate, and a layer-by-layer stack table.</p></div>
+      <div class="cell"><span class="n">02</span><h3>Skin prescription</h3><p>Typography, motion, WebGPU / Gaussian splats / native CSS, each matched to its job, with fallbacks and performance budgets.</p></div>
+      <div class="cell"><span class="n">03</span><h3>Agentic interface</h3><p><code>llms.txt</code>, <code>agents.md</code>, Markdown negotiation, WebMCP tools, NLWeb and MCP surfaces.</p></div>
+      <div class="cell"><span class="n">04</span><h3>Design-system spec</h3><p>Tokens, component naming and <code>AGENTS.md</code> rules so coding agents build on-brand UI, not random rectangles.</p></div>
+      <div class="cell"><span class="n">05</span><h3>Builder briefs</h3><p>Copy-paste prompts for frontend, 3D/motion and commerce/AI-ops agents.</p></div>
+      <div class="cell"><span class="n">06</span><h3>QA & red-team contract</h3><p>A measurable goal, DevTools checks, prompt-injection tests and STRIDE, for an independent reviewer.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="reveal">Honest about maturity.</h2>
+    <p class="sub reveal">Every recommendation is labelled, and fast-moving items must be verified against primary sources before they reach a client.</p>
+    <div class="tiers reveal">
+      <div class="tier"><span class="tag t1">T1</span><h3>Ship today</h3><p>Cross-browser or edge-ready now. Schema.org, scroll-driven CSS, view transitions, Core Web Vitals budgets.</p></div>
+      <div class="tier"><span class="tag t2">T2</span><h3>Enhance progressively</h3><p>Origin trials and emerging protocols, always behind feature detection with a deterministic fallback.</p></div>
+      <div class="tier"><span class="tag t3">T3</span><h3>Design the seam</h3><p>2027–2030 horizon. Clean abstraction points today, so adopting later needs no rewrite.</p></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2 class="reveal">Install</h2>
+    <p class="sub reveal">Add it to one project, or run it as an MCP server so it's available everywhere.</p>
+    <div class="tabs" role="tablist" aria-label="Install method">
+      <button role="tab" aria-selected="true" aria-controls="p-init" id="t-init">Project files</button>
+      <button role="tab" aria-selected="false" aria-controls="p-mcp" id="t-mcp" tabindex="-1">MCP server</button>
+      <button role="tab" aria-selected="false" aria-controls="p-cli" id="t-cli" tabindex="-1">CLI one-liners</button>
+    </div>
+    <div class="panel" role="tabpanel" id="p-init" aria-labelledby="t-init">
+<pre><button class="copy" data-copy="npx -y github:sekhar7377/webarchitect init">Copy</button>npx -y github:sekhar7377/webarchitect init</pre>
+      <p class="note">Adds AGENTS.md, an Antigravity rule, a Claude Code subagent + skill, a Cursor rule and the shared directory. It never overwrites existing files. Then ask: “Act as WebArchitect and architect …”.</p>
+    </div>
+    <div class="panel" role="tabpanel" id="p-mcp" aria-labelledby="t-mcp" hidden>
+<pre><button class="copy" data-copy='{"mcpServers":{"webarchitect":{"command":"npx","args":["-y","github:sekhar7377/webarchitect"]}}}'>Copy</button>{
+  "mcpServers": {
+    "webarchitect": {
+      "command": "npx",
+      "args": ["-y", "github:sekhar7377/webarchitect"]
+    }
+  }
+}</pre>
+      <p class="note">Antigravity: Agent panel → … → MCP Servers → Manage → View raw config. Cursor: .cursor/mcp.json. Exposes the <code>webarchitect</code> tool, a prompt and two resources.</p>
+    </div>
+    <div class="panel" role="tabpanel" id="p-cli" aria-labelledby="t-cli" hidden>
+<pre><button class="copy" data-copy="claude mcp add webarchitect -- npx -y github:sekhar7377/webarchitect">Copy</button># Claude Code
+claude mcp add webarchitect -- npx -y github:sekhar7377/webarchitect
+
+# Codex
+codex mcp add webarchitect -- npx -y github:sekhar7377/webarchitect</pre>
+    </div>
+  </section>
+
+  <footer><span>WebArchitect · MIT · by <a href="https://github.com/sekhar7377">sekhar7377</a></span><a href="https://github.com/sekhar7377/webarchitect">Source on GitHub →</a></footer>
+</div>
+<script>
+  document.querySelectorAll("button.copy").forEach(b => b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; } catch { b.textContent = "Select & copy"; }
+    setTimeout(() => b.textContent = "Copy", 1600);
+  }));
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const select = t => tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+    document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+  tabs.forEach((t, i) => { t.addEventListener("click", () => select(t));
+    t.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; select(n); n.focus(); } }); });
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 }) : null;
+  document.querySelectorAll(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+</script>
+</body>
+</html>
