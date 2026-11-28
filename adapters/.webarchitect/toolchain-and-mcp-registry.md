@@ -116,6 +116,39 @@ npx playwright init-agents                 # Planner / Generator / Healer test a
 
 ---
 
+## 3.6 Flagship Visual Stack (v3.1): required for flagship, studio and showcase builds
+The squad may not ship a static brochure for these briefs (see the Anti-Static-Brochure gate in every agent). Default stack:
+```bash
+npm i three lenis gsap        # [0.187.x = r187] [1.3.x] [3.15.x]; import three from "three/webgpu" + "three/tsl"
+npm i -D @types/three          # [0.187.x]
+npm i shaders                  # shaders.com WebGPU components (React: "shaders/react"); or @paper-design/shaders-react
+```
+- **Three.js `WebGPURenderer` + TSL:** `WebGPURenderer` falls back to a WebGL 2 backend by itself (`forceWebGL` to test it); you still ship a **no-GPU static/SVG/CSS tier**. Use `await renderer.init()` before the first render, and `renderer.backend.isWebGPUBackend` to report which backend is running.
+- **Lenis + GSAP ScrollTrigger:** Lenis on desktop fine pointers only (`matchMedia("(pointer: fine)")`); native scroll on touch; drive ScrollTrigger from Lenis (`lenis.on("scroll", ScrollTrigger.update)`, `gsap.ticker.add(t => lenis.raf(t * 1000))`).
+
+### Device tiering (Shopify Editions-style 3 tiers)
+| Tier | Detect | Render |
+|---|---|---|
+| `high` | `navigator.gpu` adapter available, `deviceMemory >= 4` (where exposed), fine pointer | WebGPU + full TSL shaders/particles, DPR ≤ 1.5 |
+| `mid` | WebGL 2 only, or low memory / coarse pointer | WebGL 2 backend, reduced geometry and effects, DPR ≤ 1.25 |
+| `low` | no WebGL 2, `prefers-reduced-motion: reduce`, or `saveData` | crisp static image / SVG / CSS, no render loop |
+Always: pause offscreen (`IntersectionObserver`) and in hidden tabs, dispose geometries/materials/renderer on unmount, show the active tier in dev tools or a telemetry chip.
+
+### React composition patterns (Vercel guidance, applied)
+- **Compound components** (`<Simulator><Simulator.Tabs/><Simulator.Panel/></Simulator>`) instead of boolean-prop soup.
+- **No request waterfalls:** start independent fetches together (`Promise.all`), fetch on the server where the framework allows.
+- **Lazy-load heavy 3D:** `next/dynamic(() => import("./Hero3D"), { ssr: false })` in Next.js, `React.lazy` + `Suspense` in Vite; the poster renders first.
+- **Derive, don't store:** compute booleans like `isAgentView = view === "agent"` from state instead of syncing extra `useState`s.
+
+### On-demand visual MCPs for flagships
+| MCP | Connect | Notes |
+|---|---|---|
+| **Shaders MCP** (shaders.com) | `claude mcp add --transport http shaders-mcp https://shaders.com/mcp` or `npx shaders@latest install-mcp` | Search, install and edit WebGPU shader components. Endpoint verified live 2026-11-28 (asks for sign-in: OAuth or API key). Vendor pages disagree on whether MCP access needs a **paid Pro plan**: check before relying on it. Load it for every flagship; it is not in the always-on Core 3 because it needs an account. |
+| **3D AI Studio MCP** | `claude mcp add --transport http 3daistudio https://mcp.3daistudio.com/mcp` (OAuth) | Text/image → GLB models. **Costs credits per generation.** Decimate and compress the GLB (Meshopt/Draco + KTX2) before shipping. Prefer Blender MCP when you need exact control. |
+| **60fps Design MCP** | `https://mcp.60fps.design/mcp` (license key) | **Paid.** A library of real app interaction/motion references (iOS-focused; generates SwiftUI). Use it as motion reference for timing and easing, then implement with GSAP/CSS on the web. |
+
+**Cost rule:** say plainly when a prescribed MCP is paid or uses credits, and offer the free path (Blender MCP, `@paper-design/shaders-react`, hand-written TSL).
+
 ## 4. Provisioning output format (used in Architecture Package Section 5.5)
 
 ```text

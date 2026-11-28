@@ -6,6 +6,11 @@ It works as a **Claude Code plugin**, and in **Codex, Google Antigravity, Cursor
 
 → Website: https://sekhar7377.github.io/webarchitect/ · Agent index: [`llms.txt`](https://sekhar7377.github.io/webarchitect/llms.txt)
 
+### New in v3.1 — Enforcement & Flagship Dogfooding
+- **Anti-Static-Brochure gate** in all four agents: flagship, studio and showcase builds must actually install the interactive/GPU stack and ship (1) a live Signature GPU hero, (2) a scroll-driven narrative or playground, (3) 3-tier device scaling (high WebGPU + TSL, mid WebGL 2, low static). **@Vanguard Gate 0** returns BLOCKED for static brochures, missing installs, placeholder TODOs, or overlapping/clipped code at 390×844.
+- **Toolchain registry:** flagship visual stack (three r187 `WebGPURenderer` + TSL, lenis, gsap, shaders), device tiering, React composition patterns, and on-demand visual MCPs: Shaders MCP (sign-in; may need Pro), 3D AI Studio MCP (credits), 60fps MCP (paid, iOS motion reference). Costs are labelled.
+- **[`site/`](site/): this project's own website, rebuilt as the proof.** Vite + React 19 + TypeScript + Tailwind v4 with a live Three.js WebGPU/TSL monolith (falls back to WebGL 2, then static SVG), Lenis + GSAP scroll choreography, a Live Blueprint Simulator, an Agent X-Ray view with a declarative WebMCP form and inspector, and two-row code cards. Deployed by [`deploy-pages.yml`](.github/workflows/deploy-pages.yml).
+
 ### New in v3.0 — Autonomous Toolchain, Global Labs & Hidden Primitives Edition
 - **[`toolchain-and-mcp-registry`](skills/toolchain-and-mcp-registry/SKILL.md) skill:** a token-discipline law (3 always-on MCPs, CLI-first, specialist MCPs only when the brief needs them), a matrix of MCP servers and companion studio apps (Figma, shadcn, Storybook, 21st.dev, Blender, Unity, Neon, Supabase, Stitch, Rive, Unicorn Studio…), and exact `npm install` prescriptions per website skin. Every package name was checked against the npm registry; fast-moving commands are marked *(verify)*.
 - **Core 3 MCP bundle in [`.mcp.json`](.mcp.json):** Playwright (`--isolated`), Chrome DevTools (`--isolated --no-usage-statistics`, input tools trimmed) and Context7. Not `--slim`: on chrome-devtools-mcp 1.14 that mode keeps only 3 tools and drops the performance and memory tools the squad needs.

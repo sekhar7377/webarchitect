@@ -2,7 +2,7 @@
 
 > Open-source (MIT) 4-agent future-web engineering squad for AI coding tools. @WebArchitect turns a website brief into a 6-section dual-stack (human + AI-agent) architecture package and dispatch briefs; @Forge builds frontend, agent layer and commerce; @Kinetic builds WebGPU 3D, spatial and motion; @Vanguard independently audits and returns APPROVED or BLOCKED. No API keys; it runs on the user's own model.
 
-## Install (v3.0.0)
+## Install (v3.1.0)
 - Claude Code plugin: `/plugin marketplace add sekhar7377/webarchitect` then `/plugin install web-architect@webarchitect-marketplace`. Adds 4 agents, 4 slash commands, 5 skills, 2 guardrail hooks and 3 MCP servers the user approves (Playwright and Chrome DevTools with isolated profiles, Context7)
 - Any project (Claude Code, Codex, Antigravity, Cursor): `npx -y github:sekhar7377/webarchitect init`
 - MCP server (any MCP client): command `npx`, args `["-y", "github:sekhar7377/webarchitect"]`. Exposes 5 tools (webarchitect, webarchitect_squad, webarchitect_knowledge, webarchitect_directory, webarchitect_toolchain), 1 prompt, 6 resources
@@ -10,8 +10,13 @@
 ## Use
 - `/setup-toolchain <brief>`: exact npm install lines and on-demand `claude mcp add` commands for the build, plus DESIGN.md/AGENTS.md scaffolding (prints commands; never runs installs without the user)
 - `/architect-site <brief>`: full architecture package, filled DESIGN.md/AGENTS.md, briefs for @Forge/@Kinetic/@Vanguard
-- `/audit-site <url>`: @Vanguard Gates 1–5 scorecard (APPROVED / BLOCKED)
+- `/audit-site <url>`: @Vanguard Gates 0–5 scorecard (Gate 0 rejects static brochures) (APPROVED / BLOCKED)
 - `/pitch-flagship <industry>`: 3 escalating concepts (T1 fast ship, T1/T2 dual-stack + spatial, T2/T3 moonshot with a Signature Mechanic) and a ready brief
+
+## New in v3.1
+- Anti-Static-Brochure gate: flagship, studio and showcase builds must install and ship a live GPU hero, a scroll-driven narrative or playground, and 3-tier device scaling (high WebGPU + TSL, mid WebGL 2, low static); @Vanguard Gate 0 returns BLOCKED otherwise
+- Toolchain registry adds the flagship visual stack (three r187 WebGPURenderer + TSL, lenis, gsap, shaders), device tiering, React composition patterns, and on-demand visual MCPs: Shaders MCP (sign-in; may need Pro), 3D AI Studio MCP (credits), 60fps MCP (paid, iOS motion reference)
+- This site is the proof: Vite + React + Three.js WebGPU/TSL monolith, Live Blueprint Simulator, Agent X-Ray view with a declarative WebMCP form and inspector
 
 ## New in v3.0
 - skills/toolchain-and-mcp-registry: token-discipline law (Core 3 MCPs + CLI-first; specialist MCPs only on demand), MCP and companion-app matrix, npm install prescriptions by website skin (package names verified on npm 2026-11-28)

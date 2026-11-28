@@ -1,0 +1,10 @@
+# WebArchitect — open-source project site (MIT)
+# Content Signals: search = appear in search results; ai-input = use as input for AI answers / agent retrieval;
+# ai-train = use for model training. This project is open source and welcomes all three.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+# Agent entry points
+# llms.txt: https://sekhar7377.github.io/webarchitect/llms.txt
+# agents.md: https://sekhar7377.github.io/webarchitect/agents.md

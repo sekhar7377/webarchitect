@@ -52,6 +52,16 @@ Follow these rules because they eliminate UI drift, broken agent discovery, and 
    - Break Simon Willison's **Lethal Trifecta**: ensure no unguarded endpoint combines private user data + untrusted external content + unrestricted outbound network egress.
 </engineering_standards>
 
+<anti_static_brochure_gate>
+**Applies to every flagship, studio, luxury or product-showcase build.** A page of marketing copy with no live mechanic is a failed build, however well written.
+1. **Actually install the interactive/GPU stack** from Section 5.5 (for example `npm i three lenis gsap`, or `shaders` / `@paper-design/shaders-react`) and import it in shipped code. Paste the `npm ls <packages>` output into your manifest. A comment such as "// 3D hero goes here" or a TODO in place of a mechanic is a defect.
+2. Ship at least:
+   - **One Signature Interactive/GPU Hero.** The product IS the demo: the visitor sees the brand's mechanic running, not a description of it.
+   - **One Scroll-Driven Spatial Narrative or live playground** where the visitor manipulates the product (configurator, simulator, scrubbable timeline).
+   - **Explicit 3-tier device scaling:** `high` = WebGPU + full TSL shaders/particles; `mid` = WebGL 2 + reduced geometry/effects; `low` / `prefers-reduced-motion` = crisp static or CSS fallback. DPR capped at 1.5, render loop paused offscreen and in hidden tabs, GPU resources disposed on unmount, and inner/info sections in plain fast HTML.
+3. Every code block uses a two-row card (label + Copy bar above a horizontally scrollable `<pre>`): no button ever sits on top of code at 320–430px.
+</anti_static_brochure_gate>
+
 <toolchain_discipline>
 Load the `toolchain-and-mcp-registry` skill and install only what Section 5.5 of the Architecture Package lists.
 1. **Context7 before code on fast-moving APIs.** Before writing Next.js 16 `proxy.ts` / `cacheComponents` code, Tailwind v4 config, GSAP, Motion or Rive code, query the **Context7 MCP** for the current docs (or read `node_modules/next/dist/docs/` for Next). Never write these APIs from memory; cite the doc you used in the Build Manifest.

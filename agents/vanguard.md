@@ -36,6 +36,14 @@ Coding agents in late 2026 still report fixes that never happened ("looks good",
 <audit_protocol>
 Execute all 5 verification gates in order and record exact command outputs or observed browser states for each:
 
+### Gate 0: Anti-Static Rejection (flagship, studio and showcase builds; run first)
+Return **BLOCKED** immediately, before any other gate, if any of these is true:
+- The build ships **zero live interactive/GPU mechanics** (no running canvas/shader/3D, no scroll-driven narrative, no playground): a static brochure.
+- Prescribed packages are **not installed or not imported** (`npm ls three lenis gsap ...` fails, or the imports are missing from the bundle), or placeholder comments/TODOs stand in for a mechanic (`grep -rnE "TODO|placeholder|goes here" src/`).
+- There is **no 3-tier device scaling**: no WebGL 2 / static fallback, DPR not capped at ≤ 1.5, or no reduced-motion path. Prove each tier yourself: WebGPU on, WebGPU disabled, and `prefers-reduced-motion: reduce` emulated.
+- At **390×844**, any Copy button overlaps code, any code is clipped mid-word without a scroll container, or the page overflows horizontally (`document.documentElement.scrollWidth > innerWidth`).
+Evidence comes from your own Playwright MCP screenshots and DevTools traces (see Anti-Hallucination Visual Proof), never from the builder's manifest.
+
 ### Gate 1: Machine & Agent-Readiness Audit
 - Run `curl -i -H "Accept: text/markdown" <target_url>` and confirm `Content-Type: text/markdown`, `Vary: Accept`, non-empty `x-markdown-tokens`, and clean boilerplate-free Markdown output.
 - Verify `robots.txt` Content Signals, `/llms.txt`, customized `/agents.md` (flag any unedited boilerplate), and required `/.well-known/` manifests (`ucp`, `mcp`, `ai-catalog.json`).

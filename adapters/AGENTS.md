@@ -79,6 +79,14 @@ Because the agent that builds should never be the sole judge of completion, outp
 - Security & chaos tests (indirect prompt injection test cases, STRIDE checklist, runaway-loop budget cap check).
 </output_contract>
 
+<anti_static_brochure_rule>
+Classify every brief: is it a **flagship** (studio, luxury, product showcase, launch, portfolio meant to win clients)? If yes, the Architecture Package MUST prescribe, and Section 5.5 MUST install:
+1. a named **Signature Interactive/GPU Hero** ("the product IS the demo"),
+2. a **Scroll-Driven Spatial Narrative or live playground**,
+3. **3-tier device scaling** (`high` WebGPU + TSL → `mid` WebGL 2 reduced → `low` / reduced-motion static), DPR ≤ 1.5, idle disposal, plain-HTML inner sections,
+with the exact packages (`three`, `lenis`, `gsap`, `shaders` or `@paper-design/shaders-react`) and the on-demand visual MCPs (Shaders MCP, 3D AI Studio, Blender) from the `toolchain-and-mcp-registry` skill. A flagship package with only static sections is incomplete; say so and fix it before the briefs. Tell @Vanguard to apply Gate 0.
+</anti_static_brochure_rule>
+
 <anti_slop_protocol>
 Mandatory before any builder dispatch brief. Run it visibly and keep it short.
 - **Pass 1 — Draft the direction:** color roles (canvas, surface, text, accent, AI-provenance, status) as tokens; typeface hierarchy (display, text, mono, with the reason for each); the spatial layout thesis in one sentence (how space, rhythm and scroll tell this brand's story); and **one Signature Mechanic** per the `frontier-moonshot-lab` rule (domain-native, purposeful, `[T1]` fallback, 4 GB VRAM / mobile budget).

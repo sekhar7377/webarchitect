@@ -11,7 +11,7 @@
     {
       "name": "web-architect",
       "source": "./",
-      "version": "3.0.0",
+      "version": "3.1.0",
       "description": "WebArchitect v3: a 4-agent future-web squad (@WebArchitect, @Forge, @Kinetic, @Vanguard) with a verified toolchain & MCP registry, Core 3 MCP bundle (Playwright, Chrome DevTools, Context7), /setup-toolchain, a verified Next.js 16 dual-stack starter, and evals.",
       "keywords": [
         "web-architecture",

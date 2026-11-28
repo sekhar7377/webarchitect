@@ -1,6 +1,6 @@
 {
   "name": "webarchitect",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "WebArchitect: a Principal Future-Web Systems Architect agent for 2026–2030 websites. Works in Claude Code, Codex, Antigravity, Cursor and any MCP client.",
   "type": "module",
   "bin": { "webarchitect": "server.mjs" },
