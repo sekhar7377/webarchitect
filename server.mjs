@@ -9,10 +9,10 @@ import { createInterface } from "node:readline";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const read = (p) => readFileSync(join(root, p), "utf8");
-const AGENT = read("agent/webarchitect.md");
+const AGENT = read("agents/web-architect.md");
 const DIRECTORY = read("skills/future-web-architecture-directory/SKILL.md");
 const KNOWLEDGE = read("knowledge/future-web-architecture-2026-2030.md");
-const SQUAD = Object.fromEntries(["forge", "kinetic", "vanguard"].map((n) => [n, read(`agent/${n}.md`)]));
+const SQUAD = Object.fromEntries(["forge", "kinetic", "vanguard"].map((n) => [n, read(`agents/${n}.md`)]));
 const TEMPLATES = { "DESIGN.md": read("templates/DESIGN.md"), "AGENTS.md": read("templates/AGENTS.md") };
 const VERSION = JSON.parse(read("package.json")).version;
 

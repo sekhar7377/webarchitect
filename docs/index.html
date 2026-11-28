@@ -8,6 +8,44 @@
 <meta property="og:title" content="WebArchitect">
 <meta property="og:description" content="A Principal Future-Web Systems Architect agent. One line to install in Claude Code, Codex, Antigravity or Cursor.">
 <meta property="og:type" content="website">
+<link rel="canonical" href="https://sekhar7377.github.io/webarchitect/">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://sekhar7377.github.io/webarchitect/#app",
+      "name": "WebArchitect",
+      "alternateName": "WebArchitect — 2026–2030 Future-Web Squad",
+      "description": "A 4-agent dual-stack future-web engineering squad for AI coding tools: @WebArchitect (architecture), @Forge (frontend, agent layer, commerce), @Kinetic (WebGPU 3D, spatial, motion) and @Vanguard (independent QA and security).",
+      "url": "https://sekhar7377.github.io/webarchitect/",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "AI agent / Claude Code plugin",
+      "operatingSystem": "Windows, macOS, Linux",
+      "softwareVersion": "1.0.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "installUrl": "https://github.com/sekhar7377/webarchitect#install",
+      "downloadUrl": "https://github.com/sekhar7377/webarchitect",
+      "author": { "@type": "Person", "name": "sekhar7377", "url": "https://github.com/sekhar7377" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://github.com/sekhar7377/webarchitect#code",
+      "name": "webarchitect",
+      "codeRepository": "https://github.com/sekhar7377/webarchitect",
+      "programmingLanguage": ["JavaScript", "Markdown"],
+      "runtimePlatform": "Node.js 18+",
+      "license": "https://opensource.org/licenses/MIT",
+      "targetProduct": { "@id": "https://sekhar7377.github.io/webarchitect/#app" },
+      "author": { "@type": "Person", "name": "sekhar7377", "url": "https://github.com/sekhar7377" }
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -97,11 +135,17 @@
     <h2 class="reveal">Install</h2>
     <p class="sub reveal">Add it to one project, or run it as an MCP server so it's available everywhere.</p>
     <div class="tabs" role="tablist" aria-label="Install method">
-      <button role="tab" aria-selected="true" aria-controls="p-init" id="t-init">Project files</button>
+      <button role="tab" aria-selected="true" aria-controls="p-plugin" id="t-plugin">Claude Code plugin</button>
+      <button role="tab" aria-selected="false" aria-controls="p-init" id="t-init" tabindex="-1">Project files</button>
       <button role="tab" aria-selected="false" aria-controls="p-mcp" id="t-mcp" tabindex="-1">MCP server</button>
       <button role="tab" aria-selected="false" aria-controls="p-cli" id="t-cli" tabindex="-1">CLI one-liners</button>
     </div>
-    <div class="panel" role="tabpanel" id="p-init" aria-labelledby="t-init">
+    <div class="panel" role="tabpanel" id="p-plugin" aria-labelledby="t-plugin">
+<pre><button class="copy" data-copy="/plugin marketplace add sekhar7377/webarchitect">Copy</button>/plugin marketplace add sekhar7377/webarchitect
+/plugin install web-architect@webarchitect-marketplace</pre>
+      <p class="note">Adds the 4 agents, /architect-site and /audit-site, three skills and two guardrail hooks (blocks writes to secret files, lints DESIGN.md). Then run <code>/architect-site</code> with your brief.</p>
+    </div>
+    <div class="panel" role="tabpanel" id="p-init" aria-labelledby="t-init" hidden>
 <pre><button class="copy" data-copy="npx -y github:sekhar7377/webarchitect init">Copy</button>npx -y github:sekhar7377/webarchitect init</pre>
       <p class="note">Adds AGENTS.md, an Antigravity rule, a Claude Code subagent + skill, a Cursor rule and the shared directory. It never overwrites existing files. Then ask: “Act as WebArchitect and architect …”.</p>
     </div>

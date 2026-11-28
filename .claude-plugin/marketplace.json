@@ -1,0 +1,16 @@
+{
+  "name": "webarchitect-marketplace",
+  "owner": { "name": "sekhar7377", "url": "https://github.com/sekhar7377" },
+  "metadata": {
+    "description": "Dual-stack 2026–2030 future-web architecture, WebGPU 3D, and agentic engineering squad for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "web-architect",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "4-agent future-web squad (@WebArchitect, @Forge, @Kinetic, @Vanguard) with /architect-site and /audit-site, the 2026–2030 knowledge skill, a learn-taste skill and secret-write guardrail hooks.",
+      "keywords": ["web-architecture", "webmcp", "webgpu", "design-md", "agentic-web", "nextjs", "security"]
+    }
+  ]
+}
