@@ -2,16 +2,23 @@
 
 > Open-source (MIT) 4-agent future-web engineering squad for AI coding tools. @WebArchitect turns a website brief into a 6-section dual-stack (human + AI-agent) architecture package and dispatch briefs; @Forge builds frontend, agent layer and commerce; @Kinetic builds WebGPU 3D, spatial and motion; @Vanguard independently audits and returns APPROVED or BLOCKED. No API keys; it runs on the user's own model.
 
-## Install (v3.1.0)
-- Claude Code plugin: `/plugin marketplace add sekhar7377/webarchitect` then `/plugin install web-architect@webarchitect-marketplace`. Adds 4 agents, 4 slash commands, 5 skills, 2 guardrail hooks and 3 MCP servers the user approves (Playwright and Chrome DevTools with isolated profiles, Context7)
+## Install (v4.0.0)
+- Claude Code plugin: `/plugin marketplace add sekhar7377/webarchitect` then `/plugin install web-architect@webarchitect-marketplace`. Adds 4 agents, 4 slash commands, 6 skills, 2 guardrail hooks and 3 MCP servers the user approves (Playwright and Chrome DevTools with isolated profiles, Context7)
 - Any project (Claude Code, Codex, Antigravity, Cursor): `npx -y github:sekhar7377/webarchitect init`
-- MCP server (any MCP client): command `npx`, args `["-y", "github:sekhar7377/webarchitect"]`. Exposes 5 tools (webarchitect, webarchitect_squad, webarchitect_knowledge, webarchitect_directory, webarchitect_toolchain), 1 prompt, 6 resources
+- MCP server (any MCP client): command `npx`, args `["-y", "github:sekhar7377/webarchitect"]`. Exposes 9 tools (webarchitect, webarchitect_squad, webarchitect_knowledge, webarchitect_directory, webarchitect_toolchain, recommend_stack, get_recipe, get_cinematography, lint_architecture), 1 prompt, 7 resources
 
 ## Use
 - `/setup-toolchain <brief>`: exact npm install lines and on-demand `claude mcp add` commands for the build, plus DESIGN.md/AGENTS.md scaffolding (prints commands; never runs installs without the user)
 - `/architect-site <brief>`: full architecture package, filled DESIGN.md/AGENTS.md, briefs for @Forge/@Kinetic/@Vanguard
 - `/audit-site <url>`: @Vanguard Gates 0–5 scorecard (Gate 0 rejects static brochures) (APPROVED / BLOCKED)
 - `/pitch-flagship <industry>`: 3 escalating concepts (T1 fast ship, T1/T2 dual-stack + spatial, T2/T3 moonshot with a Signature Mechanic) and a ready brief
+
+## New in v4.0
+- recipes/: 6 real, strict-TypeScript-checked code recipes (tsl-monolith-hero, tsl-compute-flowfield, scroll-camera-rail, next16-markdown-proxy, webmcp-form-inspector, prompt-api-3state), indexed in recipes/index.json
+- MCP tools: recommend_stack (archetype -> exact npm install, recipe ids, MCP servers, 3-tier rules, preset, banlist), get_recipe (exact source), get_cinematography (FOV, lighting ratios, materials, oklch palette, type, motion), lint_architecture (line-numbered ERRORS/WARNINGS)
+- skills/visual-cinematography: FOV 32-42 for products (never 75), AgX/ACES, 3-point light ratios, roughness 0.12-0.85, 4 presets (luxury-obsidian, editorial-light, industrial-cad, spatial-glass), AI-cliché banlist
+- hooks/scripts/lint-future-web.mjs: PostToolUse lint of .ts/.tsx/.css/package.json (Next 16 middleware/runtime, uncapped DPR, WebGPU init/dispose, reduced motion, zod < 4.6.6, raw hex, canvas stacking, TODO stubs)
+- Agents follow a Mandatory Execution Sequence: recommend_stack -> get_cinematography -> get_recipe -> install -> lint_architecture; @Vanguard blocks on any lint ERROR
 
 ## New in v3.1
 - Anti-Static-Brochure gate: flagship, studio and showcase builds must install and ship a live GPU hero, a scroll-driven narrative or playground, and 3-tier device scaling (high WebGPU + TSL, mid WebGL 2, low static); @Vanguard Gate 0 returns BLOCKED otherwise

@@ -6,6 +6,9 @@ import { readFileSync, existsSync, mkdirSync, copyFileSync, readdirSync, statSyn
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createInterface } from "node:readline";
+import { lintFiles, formatReport } from "./lib/lint-rules.mjs";
+import { recommendStack, ARCHETYPE_IDS } from "./lib/stacks.mjs";
+import { PRESETS, CAMERA, BANLIST } from "./lib/cinematography.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const read = (p) => readFileSync(join(root, p), "utf8");
@@ -16,6 +19,8 @@ const TOOLCHAIN = read("skills/toolchain-and-mcp-registry/SKILL.md");
 const SQUAD = Object.fromEntries(["forge", "kinetic", "vanguard"].map((n) => [n, read(`agents/${n}.md`)]));
 const TEMPLATES = { "DESIGN.md": read("templates/DESIGN.md"), "AGENTS.md": read("templates/AGENTS.md") };
 const VERSION = JSON.parse(read("package.json")).version;
+const RECIPE_INDEX = JSON.parse(read("recipes/index.json"));
+const json = (o) => ({ content: [{ type: "text", text: JSON.stringify(o, null, 2) }] });
 
 // ---------- init: install adapter files into a project ----------
 if (process.argv[2] === "init") {
@@ -68,6 +73,34 @@ const tools = [
     description: "Return the toolchain & MCP registry: token-discipline law (Core 3 MCPs, CLI-first), verified MCP/companion-app matrix, and npm install prescriptions by website skin. Use when deciding what to install or which MCP servers to connect for a website build.",
     inputSchema: { type: "object", properties: {} },
   },
+  {
+    name: "recommend_stack",
+    description: "Call FIRST, before writing any website code. Returns strict JSON for the archetype: the exact npm install command, the recipe ids to fetch with get_recipe, the MCP servers to use, 3-tier device fallback rules, the cinematography preset, what must ship, and forbidden clichés.",
+    inputSchema: { type: "object", properties: {
+      archetype: { type: "string", enum: ARCHETYPE_IDS, description: "flagship | industrial-3d | ecommerce | saas | portfolio" },
+      mood: { type: "string", description: "Optional mood words, e.g. 'dark luxury', 'calm editorial', 'technical'" },
+      commerce: { type: "boolean", description: "True if the site sells or takes orders" },
+    }, required: ["archetype"] },
+  },
+  {
+    name: "get_recipe",
+    description: "Return the exact, type-checked source of a WebArchitect code recipe (TSX/TS) so you adapt real working code instead of writing 3D/agentic boilerplate from memory. Pass id \"list\" for the recipe index.",
+    inputSchema: { type: "object", properties: { id: { type: "string", description: "Recipe id from recipes/index.json, or \"list\"" } }, required: ["id"] },
+  },
+  {
+    name: "get_cinematography",
+    description: "Return exact visual numbers for a preset: camera FOV and lens, tone mapping, 3-point lighting ratios, material ranges, oklch palette roles, type scale, motion curves, grid, and the AI-cliché banlist.",
+    inputSchema: { type: "object", properties: { preset: { type: "string", enum: Object.keys(PRESETS) } }, required: ["preset"] },
+  },
+  {
+    name: "lint_architecture",
+    description: "Deterministic linter for future-web code. Returns line-numbered ERRORS and WARNINGS: Next.js 16 middleware.ts / proxy runtime export, uncapped devicePixelRatio, WebGPURenderer without init()/dispose(), missing prefers-reduced-motion, zod < 4.6.6, raw hex in components, fixed canvas without z-index, TODO/placeholder stubs. Run before every hand-off.",
+    inputSchema: { type: "object", properties: {
+      filename: { type: "string" }, content: { type: "string" },
+      files: { type: "array", items: { type: "object", properties: { filename: { type: "string" }, content: { type: "string" } }, required: ["filename", "content"] } },
+      requireDesignTokens: { type: "boolean", description: "Treat raw hex colours in components as errors (project has DESIGN.md tokens)" },
+    } },
+  },
 ];
 const prompts = [{ name: "webarchitect", description: "Act as WebArchitect on a website brief.", arguments: [{ name: "brief", description: "Website idea or client brief", required: false }] }];
 const resources = [
@@ -75,6 +108,7 @@ const resources = [
   { uri: "webarchitect://knowledge", name: "Future-web architecture knowledge base 2026–2030", mimeType: "text/markdown" },
   { uri: "webarchitect://directory", name: "Future-web architecture directory", mimeType: "text/markdown" },
   { uri: "webarchitect://toolchain", name: "Toolchain & MCP registry", mimeType: "text/markdown" },
+  { uri: "webarchitect://cinematography", name: "Visual cinematography presets", mimeType: "text/markdown" },
   { uri: "webarchitect://templates/DESIGN.md", name: "Project template: DESIGN.md", mimeType: "text/markdown" },
   { uri: "webarchitect://templates/AGENTS.md", name: "Project template: AGENTS.md", mimeType: "text/markdown" },
 ];
@@ -85,7 +119,7 @@ function handle(msg) {
     case "initialize":
       return { protocolVersion: params.protocolVersion || "2025-06-18", capabilities: { tools: {}, prompts: {}, resources: {} },
                serverInfo: { name: "webarchitect", version: VERSION },
-               instructions: "WebArchitect designs future-proof website architectures. For any website planning or stack question, call the `webarchitect` tool with the user's brief and follow what it returns." };
+               instructions: "WebArchitect designs and enforces studio-grade future-web builds. Before writing website code: call recommend_stack, then get_cinematography for its preset, then get_recipe for each recipe id, install the returned packages and adapt the real recipe code. Run lint_architecture before hand-off. For planning, call the `webarchitect` tool with the brief." };
     case "ping": return {};
     case "tools/list": return { tools };
     case "tools/call": {
@@ -100,6 +134,29 @@ function handle(msg) {
       if (n === "webarchitect_knowledge") return { content: [{ type: "text", text: KNOWLEDGE }] };
       if (n === "webarchitect_directory") return { content: [{ type: "text", text: DIRECTORY }] };
       if (n === "webarchitect_toolchain") return { content: [{ type: "text", text: TOOLCHAIN }] };
+      if (n === "recommend_stack") {
+        try { return json(recommendStack({ archetype: String(a.archetype || ""), mood: a.mood ? String(a.mood) : undefined, commerce: Boolean(a.commerce) })); }
+        catch (e) { throw { code: -32602, message: e.message }; }
+      }
+      if (n === "get_recipe") {
+        const rid = String(a.id || "");
+        if (rid === "list") return json(RECIPE_INDEX);
+        const r = RECIPE_INDEX.recipes.find((x) => x.id === rid);
+        if (!r) throw { code: -32602, message: `unknown recipe "${rid}". Available: ${RECIPE_INDEX.recipes.map((x) => x.id).join(", ")}` };
+        const header = `// recipe: ${r.id} · ${r.tier} · install: npm i ${r.packages.join(" ")}\n// file: ${r.file}\n// when: ${r.when_to_use}\n\n`;
+        return { content: [{ type: "text", text: header + read(r.file) }] };
+      }
+      if (n === "get_cinematography") {
+        const p = PRESETS[String(a.preset || "")];
+        if (!p) throw { code: -32602, message: `unknown preset. Use one of: ${Object.keys(PRESETS).join(", ")}` };
+        return json({ preset: a.preset, ...p, camera_rules: CAMERA, banlist: BANLIST });
+      }
+      if (n === "lint_architecture") {
+        const files = Array.isArray(a.files) ? a.files : a.filename ? [{ filename: String(a.filename), content: String(a.content ?? "") }] : [];
+        if (!files.length) throw { code: -32602, message: "pass { filename, content } or { files: [{ filename, content }] }" };
+        const result = lintFiles(files.map((x) => ({ filename: String(x.filename), content: String(x.content ?? "") })), { requireDesignTokens: Boolean(a.requireDesignTokens) });
+        return { content: [{ type: "text", text: formatReport(result) }, { type: "text", text: JSON.stringify(result) }], isError: result.errors.length > 0 };
+      }
       throw { code: -32602, message: `unknown tool: ${n}` };
     }
     case "prompts/list": return { prompts };
@@ -109,7 +166,7 @@ function handle(msg) {
     }
     case "resources/list": return { resources };
     case "resources/read": {
-      const text = { "webarchitect://agent": AGENT, "webarchitect://knowledge": KNOWLEDGE, "webarchitect://directory": DIRECTORY, "webarchitect://toolchain": TOOLCHAIN,
+      const text = { "webarchitect://agent": AGENT, "webarchitect://knowledge": KNOWLEDGE, "webarchitect://directory": DIRECTORY, "webarchitect://toolchain": TOOLCHAIN, "webarchitect://cinematography": read("skills/visual-cinematography/SKILL.md"),
         "webarchitect://templates/DESIGN.md": TEMPLATES["DESIGN.md"], "webarchitect://templates/AGENTS.md": TEMPLATES["AGENTS.md"] }[params.uri] ?? null;
       if (text === null) throw { code: -32602, message: `unknown resource: ${params.uri}` };
       return { contents: [{ uri: params.uri, mimeType: "text/markdown", text }] };

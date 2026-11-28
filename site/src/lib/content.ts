@@ -1,9 +1,9 @@
-// Single source of page facts. Counts match the repository on main (v3.1.0):
-// agents/ (4), skills/ (5), commands/ (4), hooks/scripts (2), .mcp.json (3 servers), starters/ (1),
-// server.mjs (5 tools, 1 prompt, 6 resources).
-export const VERSION = "3.1.0";
+// Single source of page facts. Counts match the repository on main (v4.0.0):
+// agents/ (4), skills/ (6), commands/ (4), hooks/scripts (2), .mcp.json (3 servers), starters/ (1),
+// server.mjs (9 tools, 1 prompt, 7 resources), recipes/ (6).
+export const VERSION = "4.0.0";
 export const REPO = "https://github.com/sekhar7377/webarchitect";
-export const counts = { agents: 4, skills: 5, commands: 4, hooks: 2, mcpServers: 3, starters: 1, mcpTools: 5, mcpPrompts: 1, mcpResources: 6 };
+export const counts = { agents: 4, skills: 6, commands: 4, hooks: 2, mcpServers: 3, starters: 1, mcpTools: 9, mcpPrompts: 1, mcpResources: 7 };
 export const commands = ["/setup-toolchain", "/architect-site", "/audit-site", "/pitch-flagship"];
 
 export const stages = [
@@ -97,7 +97,7 @@ export const installTabs = [
   {
     id: "mcp", label: "MCP server",
     blocks: [{ label: "JSON · mcpServers", code: `{\n  "mcpServers": {\n    "webarchitect": {\n      "command": "npx",\n      "args": ["-y", "github:sekhar7377/webarchitect"]\n    }\n  }\n}` }],
-    note: `Antigravity: Agent panel → … → MCP Servers → Manage → View raw config. Cursor: .cursor/mcp.json. Exposes ${counts.mcpTools} tools (webarchitect, webarchitect_squad, webarchitect_knowledge, webarchitect_directory, webarchitect_toolchain), ${counts.mcpPrompts} prompt and ${counts.mcpResources} resources.`,
+    note: `Antigravity: Agent panel → … → MCP Servers → Manage → View raw config. Cursor: .cursor/mcp.json. Exposes ${counts.mcpTools} tools (webarchitect, webarchitect_squad, webarchitect_knowledge, webarchitect_directory, webarchitect_toolchain, recommend_stack, get_recipe, get_cinematography, lint_architecture), ${counts.mcpPrompts} prompt and ${counts.mcpResources} resources.`,
   },
   {
     id: "cli", label: "CLI one-liners",

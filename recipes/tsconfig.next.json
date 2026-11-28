@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "jsx": "preserve" },
+  "include": ["agentic/next16-markdown-proxy.ts"]
+}

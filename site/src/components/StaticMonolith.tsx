@@ -16,20 +16,20 @@ export default function StaticMonolith({ dim = false }: { dim?: boolean }) {
     <svg className={`static-monolith${dim ? " is-dim" : ""}`} viewBox="0 0 600 600" role="img" aria-label="WebArchitect monolith: a translucent human layer around a golden agent lattice">
       <defs>
         <radialGradient id="sm-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stopColor="#e8b04a" stopOpacity=".28" />
-          <stop offset="1" stopColor="#e8b04a" stopOpacity="0" />
+          <stop offset="0" style={{ stopColor: "var(--color-gold)" }} stopOpacity=".28" />
+          <stop offset="1" style={{ stopColor: "var(--color-gold)" }} stopOpacity="0" />
         </radialGradient>
       </defs>
       <circle cx="300" cy="300" r="250" fill="url(#sm-glow)" />
-      <g fill="none" stroke="#cfc6b0" strokeOpacity=".38" strokeWidth="1.2">
+      <g fill="none" style={{ stroke: "var(--color-stone)" }} strokeOpacity=".38" strokeWidth="1.2">
         <polygon points="300,70 499,185 499,415 300,530 101,415 101,185" />
         <polygon points="300,120 456,210 456,390 300,480 144,390 144,210" strokeOpacity=".22" />
         <path d="M300 70 L300 530 M101 185 L499 415 M499 185 L101 415" strokeOpacity=".16" />
       </g>
-      <g fill="#e8b04a">
+      <g style={{ fill: "var(--color-gold)" }}>
         {lattice.map(([x, y], i) => <rect key={i} x={x - 4} y={y - 4} width="8" height="8" opacity={0.45 + ((i * 37) % 10) / 20} />)}
       </g>
-      <polygon points="300,262 334,300 300,338 266,300" fill="#ffd27a" />
+      <polygon points="300,262 334,300 300,338 266,300" style={{ fill: "var(--color-gold-soft)" }} />
     </svg>
   );
 }

@@ -36,6 +36,11 @@ Coding agents in late 2026 still report fixes that never happened ("looks good",
 <audit_protocol>
 Execute all 5 verification gates in order and record exact command outputs or observed browser states for each:
 
+### Mandatory execution sequence (before any verdict)
+1. Run `lint_architecture` (webarchitect MCP) on every file in the diff, or `node hooks/scripts/lint-future-web.mjs` / the plugin hook output. **Any ERROR = BLOCKED.** Quote the exact `file:line [rule]` lines in the verdict.
+2. Confirm the build used the prescribed stack: `recommend_stack` packages present in `package.json` and imported, `get_recipe` code adapted (not re-typed placeholders), `get_cinematography` numbers in `DESIGN.md` (no FOV 75, DPR ≤ 1.5, AgX/ACES tone mapping).
+3. Capture your own Playwright screenshots at **1440×900** and **390×844** (and the low tier / reduced motion) before you may return `APPROVED`.
+
 ### Gate 0: Anti-Static Rejection (flagship, studio and showcase builds; run first)
 Return **BLOCKED** immediately, before any other gate, if any of these is true:
 - The build ships **zero live interactive/GPU mechanics** (no running canvas/shader/3D, no scroll-driven narrative, no playground): a static brochure.

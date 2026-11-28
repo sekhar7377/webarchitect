@@ -42,6 +42,10 @@ const forTools = (s) => s
   .replaceAll("skills/future-web-architecture-directory/SKILL.md", ".webarchitect/future-web-architecture-directory.md")
   .replaceAll("skills/frontier-moonshot-lab/SKILL.md", ".webarchitect/frontier-moonshot-lab.md")
   .replaceAll("skills/toolchain-and-mcp-registry/SKILL.md", ".webarchitect/toolchain-and-mcp-registry.md")
+  .replaceAll("skills/visual-cinematography/SKILL.md", ".webarchitect/visual-cinematography.md")
+  .replaceAll("`recipes/`", "`.webarchitect/recipes/`")
+  .replaceAll("`lib/stacks.mjs`", "`.webarchitect/lib/stacks.mjs`")
+  .replaceAll("`lib/cinematography.mjs`", "`.webarchitect/lib/cinematography.mjs`")
   .replace(/`agents\/(web-architect|forge|kinetic|vanguard)\.md`/g, "`.webarchitect/agents/$1.md`")
   .replace(/`templates\/(DESIGN|AGENTS)\.md`/g, "`.webarchitect/templates/$1.md`");
 const forClaude = (s) => s
@@ -66,6 +70,12 @@ out(".claude/skills/frontier-moonshot-lab/SKILL.md", rd("skills/frontier-moonsho
 out(".webarchitect/frontier-moonshot-lab.md", rd("skills/frontier-moonshot-lab/SKILL.md"));
 out(".claude/skills/toolchain-and-mcp-registry/SKILL.md", rd("skills/toolchain-and-mcp-registry/SKILL.md"));
 out(".webarchitect/toolchain-and-mcp-registry.md", rd("skills/toolchain-and-mcp-registry/SKILL.md"));
+out(".claude/skills/visual-cinematography/SKILL.md", rd("skills/visual-cinematography/SKILL.md"));
+out(".webarchitect/visual-cinematography.md", rd("skills/visual-cinematography/SKILL.md"));
+// v4: real, type-checked recipes + the decision/lint data, so tools without the MCP server still get working code.
+for (const r of JSON.parse(rd("recipes/index.json")).recipes) out(`.webarchitect/${r.file}`, rd(r.file));
+out(".webarchitect/recipes/index.json", rd("recipes/index.json"));
+for (const l of ["lint-rules.mjs", "stacks.mjs", "cinematography.mjs"]) out(`.webarchitect/lib/${l}`, rd(`lib/${l}`));
 for (const c of ["architect-site", "audit-site", "pitch-flagship", "setup-toolchain"]) out(`.claude/commands/${c}.md`, forClaude(rd(`commands/${c}.md`)));
 
 // Generic AGENTS.md (Codex, Antigravity, Jules, Amp, Zed…), Antigravity rule, Cursor rule

@@ -6,6 +6,37 @@ It works as a **Claude Code plugin**, and in **Codex, Google Antigravity, Cursor
 
 → Website: https://sekhar7377.github.io/webarchitect/ · Agent index: [`llms.txt`](https://sekhar7377.github.io/webarchitect/llms.txt)
 
+### New in v4.0 — Executable Toolchain
+Less theory, more code that coding models can't get wrong:
+- **[`recipes/`](recipes/):** 6 production recipes, **type-checked under strict TypeScript against the real packages** (three r187, React 19, GSAP, Lenis, Next.js 16.4.6):
+  - [`tsl-monolith-hero`](recipes/spatial/tsl-monolith-hero.tsx): WebGPU + TSL Fresnel glass + instanced lattice, 3 tiers.
+  - [`tsl-compute-flowfield`](recipes/spatial/tsl-compute-flowfield.tsx): storage-buffer compute particles.
+  - [`scroll-camera-rail`](recipes/spatial/scroll-camera-rail.tsx): GSAP + Lenis + CatmullRom camera.
+  - [`next16-markdown-proxy`](recipes/agentic/next16-markdown-proxy.ts): Next.js 16 Markdown negotiation for agents.
+  - [`webmcp-form-inspector`](recipes/agentic/webmcp-form-inspector.tsx): declarative WebMCP form with a dev inspector.
+  - [`prompt-api-3state`](recipes/agentic/prompt-api-3state.tsx): on-device AI with the 3-state UX contract.
+- **4 new MCP tools:**
+  - `recommend_stack`: archetype → exact `npm install`, recipe ids, MCP servers, 3-tier rules, preset, banlist.
+  - `get_recipe`: returns the real source.
+  - `get_cinematography`: exact FOV, lighting ratios, materials, oklch palette, type and motion numbers.
+  - `lint_architecture`: line-numbered ERRORS and WARNINGS.
+- **[`visual-cinematography`](skills/visual-cinematography/SKILL.md) skill:** FOV 32–42 for products (never 75), AgX/ACES, 3-point light ratios, roughness 0.12–0.85, 4 presets (`luxury-obsidian`, `editorial-light`, `industrial-cad`, `spatial-glass`) and a hard AI-cliché banlist.
+- **[`lint-future-web`](hooks/scripts/lint-future-web.mjs) PostToolUse hook:** the same rules as `lint_architecture` (shared in [`lib/lint-rules.mjs`](lib/lint-rules.mjs)) run after every `.ts` / `.tsx` / `.css` / `package.json` write. It blocks on:
+  - Next 16 `middleware.ts` or a `runtime` export in `proxy.ts`;
+  - uncapped DPR;
+  - `WebGPURenderer` without `init()` / `dispose()`;
+  - no reduced-motion path;
+  - zod < 4.6.6;
+  - raw hex in components;
+  - a fixed canvas with no z-index;
+  - `TODO` stubs.
+- **Mandatory Execution Sequence** in every agent: `recommend_stack` → `get_cinematography` → `get_recipe` → install → `lint_architecture`. @Vanguard blocks on any lint ERROR and needs its own 1440×900 + 390×844 screenshots.
+- **[`scripts/verify-v4.mjs`](scripts/verify-v4.mjs)** (in CI) checks:
+  - every one of the 9 tools;
+  - every recipe (strict TypeScript);
+  - every rule against a deliberately broken project, through both the MCP tool and the hook;
+  - that our own code lints clean.
+
 ### New in v3.1 — Enforcement & Flagship Dogfooding
 - **Anti-Static-Brochure gate** in all four agents: flagship, studio and showcase builds must actually install the interactive/GPU stack and ship (1) a live Signature GPU hero, (2) a scroll-driven narrative or playground, (3) 3-tier device scaling (high WebGPU + TSL, mid WebGL 2, low static). **@Vanguard Gate 0** returns BLOCKED for static brochures, missing installs, placeholder TODOs, or overlapping/clipped code at 390×844.
 - **Toolchain registry:** flagship visual stack (three r187 `WebGPURenderer` + TSL, lenis, gsap, shaders), device tiering, React composition patterns, and on-demand visual MCPs: Shaders MCP (free account, sign in once), 3D AI Studio MCP (credits), 60fps MCP (paid, iOS motion reference). Costs are labelled.
@@ -40,7 +71,7 @@ It works as a **Claude Code plugin**, and in **Codex, Google Antigravity, Cursor
 /plugin marketplace add sekhar7377/webarchitect
 /plugin install web-architect@webarchitect-marketplace
 ```
-Adds the 4 agents, four slash commands, five skills, two guardrail hooks and the Core 3 MCP servers (Playwright, Chrome DevTools, Context7; you approve them first). Start with:
+Adds the 4 agents, four slash commands, six skills, two guardrail hooks and the Core 3 MCP servers (Playwright, Chrome DevTools, Context7; you approve them first). Start with:
 ```text
 /setup-toolchain A portfolio site for a film studio with a 3D poster gallery
 /architect-site A portfolio site for a film studio with a 3D poster gallery
@@ -134,6 +165,7 @@ The agents are instructed to treat every brief, pasted page, URL, file and tool/
 ```bash
 node scripts/build.mjs   # regenerate skills/future-web-architecture/ and adapters/
 node scripts/test.mjs    # MCP smoke test
+node scripts/verify-v4.mjs --require-typecheck  # full v4 suite (needs npm ci in site/ and starters/nextjs-dual-stack/)
 node scripts/validate.mjs  # JSON, hooks, frontmatter, secret scan (needs: npm i --no-save yaml@2)
 ```
 Edit `agents/`, `knowledge/`, `skills/future-web-architecture-directory/`, `skills/learn-taste/`, `commands/`, `hooks/` and `templates/`; the rest is generated.

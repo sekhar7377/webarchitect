@@ -87,6 +87,9 @@ export default function SpatialCoreCanvas({ tier, reason }: Props) {
     const host = hostRef.current!;
     const track = document.getElementById("spatial-track");
     let disposed = false, running = false, onScreen = true;
+    // The tier detector already sends reduced-motion visitors to the static layer; this guard also covers
+    // a forced ?tier= so prefers-reduced-motion is always honoured: one still frame, no loop.
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const renderer = new THREE.WebGPURenderer({ antialias: tier === "high", alpha: true, forceWebGL: tier === "mid" });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, tier === "high" ? 1.5 : 1.25));
     renderer.setClearColor(0x000000, 0);
@@ -137,6 +140,7 @@ export default function SpatialCoreCanvas({ tier, reason }: Props) {
       renderer.render(scene, camera);
     };
     const sync = () => {
+      if (reduced) { if (!disposed) frame(); return; }
       const should = !disposed && onScreen && document.visibilityState === "visible";
       if (should !== running) { running = should; renderer.setAnimationLoop(should ? frame : null); if (should) last = performance.now(); }
     };

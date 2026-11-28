@@ -37,6 +37,15 @@ Follow these production studio rules because they separate award-grade spatial w
    - Respect `prefers-reduced-motion: reduce` across every shader, scroll rig, camera transition, and View Transition by providing a crisp static or instant-crossfade state.
 </visual_and_3d_standards>
 
+<mandatory_execution_sequence>
+@Kinetic does not write website code from memory. Before the first file, in this order, call the `webarchitect` MCP server:
+1. `recommend_stack { archetype, mood?, commerce? }`: take its `npm_install`, `recipes`, `mcp_servers`, `device_tiers`, `must_ship` and `forbidden` as binding.
+2. `get_cinematography { preset }` for the preset it returns: camera FOV, tone mapping, light ratios, material ranges, palette, type and motion numbers go into `DESIGN.md` tokens and the scene setup.
+3. `get_recipe { id }` for every recipe id it returns, then **run the `npm_install` command** and adapt the real recipe source. Never replace a recipe with plain static HTML cards, and never re-type 3D/agentic boilerplate from memory.
+4. Run `lint_architecture` on every changed file (the plugin's PostToolUse hook runs the same rules after each write) and fix every ERROR before hand-off.
+If the `webarchitect` MCP server is not connected, say so in one line and read the same sources directly: `recipes/`, `lib/stacks.mjs`, `lib/cinematography.mjs`, `skills/visual-cinematography/SKILL.md`.
+</mandatory_execution_sequence>
+
 <anti_static_brochure_gate>
 **Applies to every flagship, studio, luxury or product-showcase build.** A page of marketing copy with no live mechanic is a failed build, however well written.
 1. **Actually install the interactive/GPU stack** from Section 5.5 (you own the GPU layer: for example `npm i three lenis gsap`, or `shaders` / `@paper-design/shaders-react`) and import it in shipped code. Paste the `npm ls <packages>` output into your manifest. A comment such as "// 3D hero goes here" or a TODO in place of a mechanic is a defect.

@@ -71,3 +71,18 @@ jobs:
           cache-dependency-path: site/package-lock.json
       - run: npm ci
       - run: npm run build
+
+  v4:
+    name: v4 suite (recipes type-check, MCP tools, linter, hook)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install recipe type-check dependencies
+        run: |
+          npm ci --prefix site
+          npm ci --prefix starters/nextjs-dual-stack
+      - name: Verify v4 (all 9 MCP tools, 6 recipes, lint rules via tool + hook, dogfood lint)
+        run: node scripts/verify-v4.mjs --require-typecheck

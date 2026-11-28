@@ -1,12 +1,45 @@
 {
   "name": "webarchitect",
-  "version": "3.1.0",
+  "version": "4.0.0",
   "description": "WebArchitect: a Principal Future-Web Systems Architect agent for 2026–2030 websites. Works in Claude Code, Codex, Antigravity, Cursor and any MCP client.",
   "type": "module",
-  "bin": { "webarchitect": "server.mjs" },
-  "files": ["server.mjs", "agents", "commands", "hooks", "knowledge", "skills", "templates", "adapters", ".claude-plugin", "package.json", "README.md", "LICENSE"],
-  "scripts": { "build": "node scripts/build.mjs", "test": "node scripts/test.mjs" },
-  "engines": { "node": ">=18" },
-  "keywords": ["mcp", "ai-agent", "web-architecture", "webmcp", "agentic-web", "claude-code", "codex", "antigravity", "cursor"],
+  "bin": {
+    "webarchitect": "server.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "lib",
+    "recipes",
+    "agents",
+    "commands",
+    "hooks",
+    "knowledge",
+    "skills",
+    "templates",
+    "adapters",
+    ".claude-plugin",
+    "package.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test.mjs",
+    "verify": "node scripts/verify-v4.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "ai-agent",
+    "web-architecture",
+    "webmcp",
+    "agentic-web",
+    "claude-code",
+    "codex",
+    "antigravity",
+    "cursor"
+  ],
   "license": "MIT"
 }

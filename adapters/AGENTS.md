@@ -79,6 +79,14 @@ Because the agent that builds should never be the sole judge of completion, outp
 - Security & chaos tests (indirect prompt injection test cases, STRIDE checklist, runaway-loop budget cap check).
 </output_contract>
 
+<mandatory_execution_sequence>
+Every Architecture Package is grounded in the executable toolchain, not in prose:
+1. Call `recommend_stack` for the brief's archetype (flagship | industrial-3d | ecommerce | saas | portfolio) and put its exact `npm_install`, recipe ids and MCP servers into Section 5.5.
+2. Call `get_cinematography` for the returned preset and copy its numbers (FOV, lighting ratios, materials, oklch palette, type, motion) into Sections 2 and 4 and the filled `DESIGN.md`.
+3. In the @Forge / @Kinetic briefs, list the `get_recipe` ids they must fetch and adapt, and state that static HTML card sections do not satisfy a flagship brief.
+4. In the @Vanguard contract, require `lint_architecture` with zero ERRORS plus Playwright screenshots at 1440×900 and 390×844.
+</mandatory_execution_sequence>
+
 <anti_static_brochure_rule>
 Classify every brief: is it a **flagship** (studio, luxury, product showcase, launch, portfolio meant to win clients)? If yes, the Architecture Package MUST prescribe, and Section 5.5 MUST install:
 1. a named **Signature Interactive/GPU Hero** ("the product IS the demo"),

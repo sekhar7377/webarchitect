@@ -27,7 +27,7 @@
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "AI agent / Claude Code plugin",
       "operatingSystem": "Windows, macOS, Linux",
-      "softwareVersion": "3.1.0",
+      "softwareVersion": "4.0.0",
       "releaseNotes": "v3.0.0 Autonomous Toolchain, Global Labs & Hidden Primitives Edition: toolchain-and-mcp-registry skill, Core 3 MCP bundle (Playwright, Chrome DevTools, Context7), /setup-toolchain, Section 5.5 provisioning manifest, late-2026 browser and labs radar, anti-hallucination visual proof.",
       "featureList": ["Dual-stack (human + AI agent) website architecture packages", "Four-agent squad: @WebArchitect, @Forge, @Kinetic, @Vanguard", "Toolchain & MCP registry with verified npm prescriptions by website skin", "Core 3 MCP bundle: Playwright, Chrome DevTools, Context7", "Slash commands: /architect-site, /setup-toolchain, /pitch-flagship, /audit-site", "Late-2026 browser primitives radar with [T1]/[T2]/[T3] tiers", "Verified Next.js 16 dual-stack starter with Playwright agent-readiness tests", "Evals scored pass^3 and CI with secret scanning"],
       "license": "https://opensource.org/licenses/MIT",
@@ -201,7 +201,7 @@
         <div class="cell" role="listitem"><span class="n">BUILDS</span><h3>@Kinetic</h3><p>WebGPU 3D, shaders, spatial and motion, with fallbacks.</p></div>
         <div class="cell" role="listitem"><span class="n">VERIFIES</span><h3>@Vanguard</h3><p>Independent audit. Returns APPROVED or BLOCKED.</p></div>
       </div>
-      <p class="inbox reveal">In the box: <b>4</b> agents · <b>5</b> skills · <b>4</b> slash commands · <b>2</b> guardrail hooks · <b>3</b> bundled MCP servers · <b>1</b> tested Next.js 16 starter</p>
+      <p class="inbox reveal">In the box: <b>4</b> agents · <b>6</b> skills · <b>4</b> slash commands · <b>2</b> guardrail hooks · <b>3</b> bundled MCP servers · <b>1</b> tested Next.js 16 starter</p>
     </section>
 
     <section aria-labelledby="tier-title">
@@ -232,7 +232,7 @@
           <div class="code-bar"><span class="code-label">Claude Code · step 2</span><button class="copy" type="button" data-copy="/plugin install web-architect@webarchitect-marketplace">Copy</button></div>
           <pre><code>/plugin install web-architect@webarchitect-marketplace</code></pre>
         </div>
-        <p class="note">Adds 4 agents, 4 slash commands (<code>/setup-toolchain</code>, <code>/architect-site</code>, <code>/audit-site</code>, <code>/pitch-flagship</code>), 5 skills, 2 guardrail hooks (blocks writes to secret files, lints <code>DESIGN.md</code>) and 3 MCP servers you approve first: Playwright and Chrome DevTools (throwaway browser profiles) and Context7 (current docs). Start with <code>/setup-toolchain</code> and your brief.</p>
+        <p class="note">Adds 4 agents, 4 slash commands (<code>/setup-toolchain</code>, <code>/architect-site</code>, <code>/audit-site</code>, <code>/pitch-flagship</code>), 6 skills, 2 guardrail hooks (blocks writes to secret files, lints <code>DESIGN.md</code>) and 3 MCP servers you approve first: Playwright and Chrome DevTools (throwaway browser profiles) and Context7 (current docs). Start with <code>/setup-toolchain</code> and your brief.</p>
       </div>
       <div class="panel" role="tabpanel" id="p-init" aria-labelledby="t-init" tabindex="0" hidden>
         <div class="code-card">
@@ -260,7 +260,7 @@
   }
 }</code></pre>
         </div>
-        <p class="note">Antigravity: Agent panel → … → MCP Servers → Manage → View raw config. Cursor: <code>.cursor/mcp.json</code>. Exposes 5 tools (<code>webarchitect</code>, <code>webarchitect_squad</code>, <code>webarchitect_knowledge</code>, <code>webarchitect_directory</code>, <code>webarchitect_toolchain</code>), 1 prompt and 6 resources.</p>
+        <p class="note">Antigravity: Agent panel → … → MCP Servers → Manage → View raw config. Cursor: <code>.cursor/mcp.json</code>. Exposes 9 tools (<code>webarchitect</code>, <code>webarchitect_squad</code>, <code>webarchitect_knowledge</code>, <code>webarchitect_directory</code>, <code>webarchitect_toolchain</code>, <code>recommend_stack</code>, <code>get_recipe</code>, <code>get_cinematography</code>, <code>lint_architecture</code>), 1 prompt and 7 resources.</p>
       </div>
       <div class="panel" role="tabpanel" id="p-cli" aria-labelledby="t-cli" tabindex="0" hidden>
         <div class="code-card">

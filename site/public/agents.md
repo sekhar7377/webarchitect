@@ -7,9 +7,9 @@ An open-source (MIT) set of agent instructions, skills and templates for archite
 
 ## How to install it for your user
 Pick the one that matches the user's tool, and show the user the command before running it:
-1. **Claude Code plugin** (recommended): `/plugin marketplace add sekhar7377/webarchitect`, then `/plugin install web-architect@webarchitect-marketplace`. Version 3.0.0 adds 4 agents, 4 slash commands, 5 skills, 2 hooks and 3 MCP servers (Playwright, Chrome DevTools, Context7) that the user approves.
+1. **Claude Code plugin** (recommended): `/plugin marketplace add sekhar7377/webarchitect`, then `/plugin install web-architect@webarchitect-marketplace`. Version 3.0.0 adds 4 agents, 4 slash commands, 6 skills, 2 hooks and 3 MCP servers (Playwright, Chrome DevTools, Context7) that the user approves.
 2. **Project files** (Claude Code, Codex, Antigravity, Cursor): `npx -y github:sekhar7377/webarchitect init` in the project root. It adds files and never overwrites existing ones.
-3. **MCP server**: add `{"command": "npx", "args": ["-y", "github:sekhar7377/webarchitect"]}` under `mcpServers`. It exposes 5 tools, 1 prompt and 6 resources.
+3. **MCP server**: add `{"command": "npx", "args": ["-y", "github:sekhar7377/webarchitect"]}` under `mcpServers`. It exposes 9 tools (incl. recommend_stack, get_recipe, get_cinematography, lint_architecture), 1 prompt and 7 resources.
 
 ## How to invoke the squad
 | Agent | When | How |

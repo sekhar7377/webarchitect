@@ -1,5 +1,5 @@
 {
-  "description": "WebArchitect guardrails: block writes to secret files; lint DESIGN.md after edits.",
+  "description": "WebArchitect guardrails: block writes to secret files; lint DESIGN.md; lint .ts/.tsx/.js/.jsx/.css/package.json against the future-web rules after edits.",
   "hooks": {
     "PreToolUse": [
       {
@@ -13,7 +13,8 @@
       {
         "matcher": "Write|Edit|MultiEdit",
         "hooks": [
-          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/lint-design-md.mjs\"", "timeout": 30 }
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/lint-design-md.mjs\"", "timeout": 30 },
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/lint-future-web.mjs\"", "timeout": 15 }
         ]
       }
     ]

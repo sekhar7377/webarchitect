@@ -1,0 +1,60 @@
+{
+  "version": "4.0.0",
+  "verified_with": { "three": "0.187.0", "next": "16.4.6", "react": "19.3", "gsap": "3.15.1", "lenis": "1.3.29" },
+  "recipes": [
+    {
+      "id": "tsl-monolith-hero",
+      "title": "TSL Monolith Hero (WebGPU + Fresnel glass + instanced lattice, 3 tiers)",
+      "category": "spatial",
+      "tier": "T2",
+      "packages": ["three", "@types/three"],
+      "file": "recipes/spatial/tsl-monolith-hero.tsx",
+      "when_to_use": "Signature GPU hero for flagship, studio or product sites: a live object that IS the brand mechanic. Low tier / reduced motion gets a static SVG and never downloads three.js."
+    },
+    {
+      "id": "tsl-compute-flowfield",
+      "title": "TSL Compute Flow-Field (storage-buffer particles + inertial pointer)",
+      "category": "spatial",
+      "tier": "T2",
+      "packages": ["three", "@types/three"],
+      "file": "recipes/spatial/tsl-compute-flowfield.tsx",
+      "when_to_use": "Living ambient background or interactive hero where thousands of particles react to the cursor; 32768 particles on WebGPU, 6144 on the WebGL 2 backend, CSS gradient on low."
+    },
+    {
+      "id": "scroll-camera-rail",
+      "title": "Scroll Camera Rail (GSAP ScrollTrigger + Lenis + CatmullRom spline)",
+      "category": "spatial",
+      "tier": "T1",
+      "packages": ["three", "@types/three", "gsap", "lenis"],
+      "file": "recipes/spatial/scroll-camera-rail.tsx",
+      "when_to_use": "Scroll-driven spatial narrative: the camera flies through a 3D scene across 5 story sections. Lenis on desktop fine pointers only; native scroll on touch; reduced motion respected."
+    },
+    {
+      "id": "next16-markdown-proxy",
+      "title": "Next.js 16 proxy.ts Markdown negotiation",
+      "category": "agentic",
+      "tier": "T1",
+      "packages": ["next"],
+      "file": "recipes/agentic/next16-markdown-proxy.ts",
+      "when_to_use": "Every Next.js 16 site: serve Markdown to agents on Accept: text/markdown with Vary: Accept and x-markdown-tokens, HTML to people."
+    },
+    {
+      "id": "webmcp-form-inspector",
+      "title": "Declarative WebMCP form + dev tool inspector",
+      "category": "agentic",
+      "tier": "T2",
+      "packages": ["react"],
+      "file": "recipes/agentic/webmcp-form-inspector.tsx",
+      "when_to_use": "Any contact, booking or quote form that agents may fill: one accessible form for people and agents, human-confirmed (toolautosubmit=false), with a localhost-only schema inspector."
+    },
+    {
+      "id": "prompt-api-3state",
+      "title": "On-device Prompt API with the 3-State UX Contract",
+      "category": "agentic",
+      "tier": "T2",
+      "packages": ["react"],
+      "file": "recipes/agentic/prompt-api-3state.tsx",
+      "when_to_use": "Private local AI features (summarize, classify, extract): run on-device when ready, download only on explicit click with progress and cancel, cloud only after explicit opt-in."
+    }
+  ]
+}
