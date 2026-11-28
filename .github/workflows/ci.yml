@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate plugin, hooks, frontmatter, secrets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install validator dependency
+        run: npm install --no-save --no-package-lock yaml@2
+      - name: JSON, hook syntax, YAML frontmatter, secret scan
+        run: node scripts/validate.mjs
+      - name: Generated skill and adapters are up to date
+        run: |
+          node scripts/build.mjs
+          git diff --exit-code -- skills adapters || (echo "Run 'node scripts/build.mjs' and commit the result" && exit 1)
+      - name: MCP server smoke test
+        run: node scripts/test.mjs
+      - name: Secret scan (git history)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  starter:
+    name: Next.js starter build + agent-readiness tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: starters/nextjs-dual-stack
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: starters/nextjs-dual-stack/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+        env:
+          CI: "1"

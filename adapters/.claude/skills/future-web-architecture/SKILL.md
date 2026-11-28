@@ -85,6 +85,7 @@ Incorporate the operational doctrine of the world's top web engineers, creators,
 ### Layer 1: Discovery, GEO & Dual-Format Content Negotiation
 - **Schema.org JSON-LD `[T1]`:** Complete structured graphs (`Product`, `Offer`, `MerchantReturnPolicy`, `ShippingDetails`, `SoftwareApplication`, `Organization`, `FAQPage`, `Event`, `HowTo`). Zero missing "ghost attributes"—always include GTIN/SKU, live pricing, stock, dimensions, compatibility, and return/shipping terms.
 - **Markdown Content Negotiation `[T1]`:** At Edge Middleware (or Cloudflare Markdown for Agents), inspect `Accept: text/markdown` and serve clean Markdown with `Content-Type: text/markdown`, `Vary: Accept`, and `x-markdown-tokens`.
+  - *Next.js 16 note (verified on 16.4.6):* `middleware.ts` is now `proxy.ts`, exported as `proxy(request, event)`; it runs on the **Node.js runtime** by default and exporting `runtime` from it throws. `matcher` must be constants. `cacheComponents` is on in new apps, so route segment `dynamic` exports are rejected at build time. Keep auth in the data access layer / Server Actions / Route Handlers, not only in the proxy. Reference implementation: `starters/nextjs-dual-stack/`.
 - **Discovery Manifests `[T1/T2]`:**
   - `robots.txt` with explicit **Content Signals** (separating search, agent retrieval, and model training).
   - `/llms.txt` & `/llms-full.txt` (curated Markdown index + explicit agent usage/deprecation rules, modeled on Stripe, Anthropic, Vercel, Cloudflare).

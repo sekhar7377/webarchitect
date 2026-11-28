@@ -1,0 +1,12 @@
+# Dual-Stack Starter
+
+> Reference Next.js 16 site: semantic HTML for people, Markdown + JSON-LD + MCP endpoints for AI agents.
+
+## Machine endpoints
+- [Home as Markdown](/): request with `Accept: text/markdown`
+- [MCP manifest](/.well-known/mcp): tools this site exposes
+- [Catalog search](/api/mcp/search?q=example): JSON, validated with zod, rate limited
+- [Agent guide](/agents.md): how agents should use this site
+
+## Rules
+- State-changing actions (contact form) need a human to press Send.

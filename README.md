@@ -6,6 +6,12 @@ It works as a **Claude Code plugin**, and in **Codex, Google Antigravity, Cursor
 
 → Website: https://sekhar7377.github.io/webarchitect/ · Agent index: [`llms.txt`](https://sekhar7377.github.io/webarchitect/llms.txt)
 
+### New in v2.1 — Verified Toolchain Milestone
+- **[`starters/nextjs-dual-stack/`](starters/nextjs-dual-stack/):** a built and tested **Next.js 16.4.6** reference site. `proxy.ts` Markdown negotiation (`Vary: Accept`, `x-markdown-tokens`), complete Product JSON-LD, `/.well-known/mcp` manifest, zod-validated and rate-limited `/api/mcp/search`, a declarative WebMCP contact form that a person must submit, and a WebGPU → WebGL 2 → SVG poster hero. A Playwright agent-readiness suite (15 tests, desktop + mobile) checks all of it.
+- **[`.mcp.json`](.mcp.json):** bundles the Playwright MCP server (`--isolated`) so the visual self-critique loop works out of the box.
+- **[`evals/`](evals/):** a 5-dimension rubric scored pass^3 (all three fresh runs must pass), plus 4 scenarios, including a @Vanguard red-team with 4 planted defects.
+- **CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)):** JSON / `.mcp.json` validation, hook syntax, YAML frontmatter, secret scan (custom patterns + gitleaks), generated-file drift check, MCP smoke test, and the starter's lint, typecheck, build and Playwright suite.
+
 ### New in v2.0 — Category-of-One Frontier Edition
 - **[`frontier-moonshot-lab`](skills/frontier-moonshot-lab/SKILL.md) skill:** the **Signature Mechanic Rule** (one domain-native mechanic per flagship, with a `[T1]` fallback and a 4 GB VRAM / mobile budget), a `[T2]/[T3]` catalog (WebGPU path tracing + OpenPBR, hybrid 4D Gaussian splat worlds, live voice co-browsing over WebRTC + WebMCP, on-device MediaPipe / Transformers.js vision, GPU fluid/cloth matter, WebTransport + MoQ, WebXR hands, procedural spatial audio), and 5 flagship blueprints.
 - **`/pitch-flagship <industry>`:** three escalating concepts (Tier A `[T1]` fast ship, Tier B dual-stack + spatial, Tier C moonshot) with "Why Competitors Can't Copy This" and a ready brief.
@@ -100,6 +106,9 @@ The six sections of every package: 1. Executive verdict & dual-stack map · 2. S
 - **`PreToolUse` → [`block-sensitive-writes.mjs`](hooks/scripts/block-sensitive-writes.mjs):** blocks writes to `.env`, `.env.*` (except `.env.example` / `.env.sample` / `.env.template`), `*.pem`, `*.key`, `id_rsa*` and `credentials*.json`, so agents can't create or edit secret files.
 - **`PostToolUse` → [`lint-design-md.mjs`](hooks/scripts/lint-design-md.mjs):** only for files named `DESIGN.md`: checks YAML frontmatter syntax and raw hex colors, and runs `npx --no-install @google/design.md lint` only if that package is already installed (it never downloads anything).
 
+### What `.mcp.json` starts
+Enabling the plugin offers to start **one** MCP server: `npx -y @playwright/mcp@latest --isolated` (a browser with a throwaway profile, so your logins and cookies are never exposed). **Inspect `.mcp.json` before you approve it.** Playwright's `browser_run_code_unsafe` tool runs arbitrary code, equivalent to remote code execution: approve it call by call, never auto-allow it, and never use it in a repo you don't trust. `--allowed-origins` narrows where the browser goes but is not a security boundary.
+
 Hooks execute code on your machine. **Read them before installing, and re-check them before enabling plugin auto-updates**, as you should with any plugin.
 
 ### Public Agent Security Notice
@@ -109,6 +118,7 @@ The agents are instructed to treat every brief, pasted page, URL, file and tool/
 ```bash
 node scripts/build.mjs   # regenerate skills/future-web-architecture/ and adapters/
 node scripts/test.mjs    # MCP smoke test
+node scripts/validate.mjs  # JSON, hooks, frontmatter, secret scan (needs: npm i --no-save yaml@2)
 ```
 Edit `agents/`, `knowledge/`, `skills/future-web-architecture-directory/`, `skills/learn-taste/`, `commands/`, `hooks/` and `templates/`; the rest is generated.
 

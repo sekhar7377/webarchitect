@@ -1,0 +1,6 @@
+# Content Signals (contentsignals.org): replace with your client's real choices.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+Sitemap: http://localhost:3000/sitemap.xml

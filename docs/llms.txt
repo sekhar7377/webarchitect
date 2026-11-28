@@ -12,6 +12,13 @@
 - `/audit-site <url>`: @Vanguard Gates 1–5 scorecard (APPROVED / BLOCKED)
 - `/pitch-flagship <industry>`: 3 escalating concepts (T1 fast ship, T1/T2 dual-stack + spatial, T2/T3 moonshot with a Signature Mechanic) and a ready brief
 
+## New in v2.1
+- starters/nextjs-dual-stack: verified Next.js 16.4.6 reference (proxy.ts Markdown negotiation, JSON-LD, /.well-known/mcp, zod + rate-limited MCP search, human-confirmed WebMCP form, WebGPU/WebGL2/poster hero) with a Playwright agent-readiness suite
+- Next.js 16 facts: middleware.ts is now proxy.ts (Node.js runtime by default, exporting runtime throws); cacheComponents rejects route segment "dynamic" exports
+- .mcp.json bundles Playwright MCP with --isolated. Inspect it before approving; browser_run_code_unsafe is RCE-equivalent and needs per-call approval
+- evals/: 5-dimension rubric, pass^3 gate, 4 scenarios including a Vanguard red-team with 4 planted traps
+- CI: JSON/frontmatter/hook validation, secret scan, generated-file drift, MCP smoke test, starter build + Playwright
+
 ## New in v2.0
 - Two-Pass Anti-Slop direction (draft, then rewrite away generic AI clichés) and creative verbs: bolder, quieter, distill, choreograph, delight, overdrive, harden
 - Signature Mechanic Rule and frontier catalog (WebGPU path tracing + OpenPBR, 4D Gaussian splat worlds, WebRTC voice co-browsing + WebMCP, on-device MediaPipe / Transformers.js, GPU matter, WebTransport + MoQ, WebXR hands, spatial audio), each with fallbacks
