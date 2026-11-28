@@ -51,7 +51,7 @@ export const archetypes: Archetype[] = [
     agent: ["Product JSON-LD with additionalProperty specs", "agents.md lists CAD/STEP downloads", "MCP search_parts endpoint"],
     badges: [{ label: "Meshopt + KTX2 assets", tier: "T1" }, { label: "Semantic spec tables", tier: "T1" }, { label: "WebGPU compute LOD", tier: "T2" }, { label: "WebXR inspection", tier: "T3" }],
     npm: "npm i three gsap && npm i -D @gltf-transform/cli",
-    mcp: "claude mcp add blender -- uvx blender-mcp",
+    mcp: "claude mcp add blender -e BLENDER_MCP_DISABLE_TELEMETRY=true -- uvx blender-mcp",
     budget: [{ label: "GLB", value: "≤ 4 MB (Meshopt + KTX2)" }, { label: "Triangles", value: "≤ 300k high · ≤ 80k mid" }, { label: "DPR", value: "≤ 1.5" }, { label: "INP", value: "≤ 200 ms" }],
     fallback: ["WebGPU full model", "WebGL 2 LOD1", "Turntable MP4 + spec table"],
     prompt: "/architect-site Industrial CAD showcase for a CNC machine maker: exploded-view 3D configurator, specs in semantic HTML and JSON-LD, parts search over MCP, must run on a mid-range Android phone.",
