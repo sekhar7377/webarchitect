@@ -6,6 +6,12 @@ It works as a **Claude Code plugin**, and in **Codex, Google Antigravity, Cursor
 
 → Website: https://sekhar7377.github.io/webarchitect/ · Agent index: [`llms.txt`](https://sekhar7377.github.io/webarchitect/llms.txt)
 
+### New in v2.0 — Category-of-One Frontier Edition
+- **[`frontier-moonshot-lab`](skills/frontier-moonshot-lab/SKILL.md) skill:** the **Signature Mechanic Rule** (one domain-native mechanic per flagship, with a `[T1]` fallback and a 4 GB VRAM / mobile budget), a `[T2]/[T3]` catalog (WebGPU path tracing + OpenPBR, hybrid 4D Gaussian splat worlds, live voice co-browsing over WebRTC + WebMCP, on-device MediaPipe / Transformers.js vision, GPU fluid/cloth matter, WebTransport + MoQ, WebXR hands, procedural spatial audio), and 5 flagship blueprints.
+- **`/pitch-flagship <industry>`:** three escalating concepts (Tier A `[T1]` fast ship, Tier B dual-stack + spatial, Tier C moonshot) with "Why Competitors Can't Copy This" and a ready brief.
+- **Two-Pass Anti-Slop Direction:** @WebArchitect drafts, then interrogates its own plan against generic AI clichés and rewrites before any brief; supports the creative verbs `bolder`, `quieter`, `distill`, `choreograph`, `delight`, `overdrive`, `harden`.
+- **Playwright visual self-critique loop:** @Forge, @Kinetic and @Vanguard check their work in Snapshot Mode (accessibility tree) and Vision Mode (1440px + 390px screenshots); @Vanguard adds an anti-slop gate and Playwright's Planner / Generator / Healer test agents.
+
 ---
 
 ## Install
@@ -22,6 +28,7 @@ Adds the 4 agents, two slash commands, three skills and two guardrail hooks. Sta
 ```
 - **`/architect-site <brief>`**: @WebArchitect produces the 6-section package, fills `DESIGN.md` and `AGENTS.md` from the templates for new projects, and writes the @Forge / @Kinetic briefs and the @Vanguard contract.
 - **`/audit-site <url> [manifest]`**: @Vanguard runs Gates 1–5 independently and ends with a strict `APPROVED` / `BLOCKED` scorecard.
+- **`/pitch-flagship <industry or brief>`**: three escalating concepts for a client pitch, with safety notes and a ready dispatch brief for the chosen tier.
 
 (Plugin commands can also appear namespaced, e.g. `/web-architect:architect-site`.)
 
@@ -75,11 +82,12 @@ Builders never certify their own work; only @Vanguard approves.
 ## What's inside
 - [`.claude-plugin/`](.claude-plugin/): `plugin.json` and `marketplace.json` for Claude Code.
 - [`agents/`](agents/): `web-architect.md`, `forge.md`, `kinetic.md`, `vanguard.md`.
-- [`commands/`](commands/): `/architect-site`, `/audit-site`.
+- [`commands/`](commands/): `/architect-site`, `/audit-site`, `/pitch-flagship`.
 - [`skills/`](skills/):
   - `future-web-architecture/` — **the primary knowledge base** as a skill (generated from [`knowledge/future-web-architecture-2026-2030.md`](knowledge/future-web-architecture-2026-2030.md), identical text).
   - `future-web-architecture-directory/` — the technology directory: every item **T1** (ship today), **T2** (progressive, with fallback) or **T3** (2027–2030), plus a **verification rule** for fast-moving facts.
   - `learn-taste/` — logs design corrections from real builds into the project's `DESIGN.md` Do/Don't rules.
+  - `frontier-moonshot-lab/` — Signature Mechanic Rule, frontier `[T2]/[T3]` catalog with fallback chains, 5 flagship blueprints.
 - [`hooks/`](hooks/): guardrail hooks (see below).
 - [`templates/`](templates/): `DESIGN.md` and `AGENTS.md` for greenfield projects.
 - [`docs/`](docs/): the website, including its own `llms.txt`, `agents.md`, `robots.txt` and JSON-LD.

@@ -40,6 +40,7 @@ const forTools = (s) => s
   .replaceAll("skills/future-web-architecture/SKILL.md", ".webarchitect/future-web-architecture-2026-2030.md")
   .replaceAll("knowledge/future-web-architecture-2026-2030.md", ".webarchitect/future-web-architecture-2026-2030.md")
   .replaceAll("skills/future-web-architecture-directory/SKILL.md", ".webarchitect/future-web-architecture-directory.md")
+  .replaceAll("skills/frontier-moonshot-lab/SKILL.md", ".webarchitect/frontier-moonshot-lab.md")
   .replace(/`agents\/(web-architect|forge|kinetic|vanguard)\.md`/g, "`.webarchitect/agents/$1.md`")
   .replace(/`templates\/(DESIGN|AGENTS)\.md`/g, "`.webarchitect/templates/$1.md`");
 const forClaude = (s) => s
@@ -60,7 +61,9 @@ for (const n of squad) out(`.claude/agents/${n}.md`, forClaude(src[n]));
 out(".claude/skills/future-web-architecture/SKILL.md", rd("skills/future-web-architecture/SKILL.md"));
 out(".claude/skills/future-web-architecture-directory/SKILL.md", directory);
 out(".claude/skills/learn-taste/SKILL.md", taste);
-for (const c of ["architect-site", "audit-site"]) out(`.claude/commands/${c}.md`, forClaude(rd(`commands/${c}.md`)));
+out(".claude/skills/frontier-moonshot-lab/SKILL.md", rd("skills/frontier-moonshot-lab/SKILL.md"));
+out(".webarchitect/frontier-moonshot-lab.md", rd("skills/frontier-moonshot-lab/SKILL.md"));
+for (const c of ["architect-site", "audit-site", "pitch-flagship"]) out(`.claude/commands/${c}.md`, forClaude(rd(`commands/${c}.md`)));
 
 // Generic AGENTS.md (Codex, Antigravity, Jules, Amp, Zed…), Antigravity rule, Cursor rule
 const desc = "Principal Future-Web Systems Architect: designs dual-stack (human + AI-agent) website architectures for 2026–2030 and writes copy-paste briefs for builder agents. Use for any new website, redesign, client brief or web tech-stack decision.";

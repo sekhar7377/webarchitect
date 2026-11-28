@@ -37,6 +37,13 @@ Follow these production studio rules because they separate award-grade spatial w
    - Respect `prefers-reduced-motion: reduce` across every shader, scroll rig, camera transition, and View Transition by providing a crisp static or instant-crossfade state.
 </visual_and_3d_standards>
 
+<visual_self_critique_loop>
+Before every handoff, look at the rendered result through **Playwright MCP**:
+1. **Snapshot Mode:** confirm canvases and `<model>` elements have accessible names or a labelled fallback, overlays keep keyboard focus order, and controls are reachable.
+2. **Vision Mode:** screenshot each 3D/motion route at **1440px** and **390px**, with WebGPU on and with WebGPU disabled (mocked null `navigator.gpu`), and with `prefers-reduced-motion: reduce` emulated. Look for shader clipping, black or blank canvases, stretched aspect ratios, poster/fallback layout shifts, overlays covering content, and contrast failures over the canvas.
+3. Fix, re-capture, and include the screenshots' findings in the Verification Packet.
+</visual_self_critique_loop>
+
 <handoff_to_vanguard>
 Before handing off to **@Vanguard**, output a **Spatial & Motion Verification Packet** containing:
 1. Exact files created/modified, shader/3D pipeline used, and asset sizes (GLB/SPZ/KTX2 + initial JS gzipped size).

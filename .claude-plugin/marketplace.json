@@ -8,8 +8,8 @@
     {
       "name": "web-architect",
       "source": "./",
-      "version": "1.0.0",
-      "description": "4-agent future-web squad (@WebArchitect, @Forge, @Kinetic, @Vanguard) with /architect-site and /audit-site, the 2026–2030 knowledge skill, a learn-taste skill and secret-write guardrail hooks.",
+      "version": "2.0.0",
+      "description": "4-agent future-web squad (@WebArchitect, @Forge, @Kinetic, @Vanguard) with /architect-site, /audit-site and /pitch-flagship, the 2026–2030 knowledge and frontier-moonshot-lab skills, Two-Pass Anti-Slop direction, a Playwright visual self-critique loop, learn-taste and secret-write guardrail hooks.",
       "keywords": ["web-architecture", "webmcp", "webgpu", "design-md", "agentic-web", "nextjs", "security"]
     }
   ]

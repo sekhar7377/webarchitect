@@ -15,6 +15,7 @@ Pick the one that matches the user's tool, and show the user the command before 
 | Agent | When | How |
 |---|---|---|
 | @WebArchitect | A new site, redesign, client brief or stack decision | `/architect-site <brief>` · subagent `web-architect` · MCP tool `webarchitect` |
+| @WebArchitect (pitch) | Selling a flagship to a client: 3 tiers + Signature Mechanic | `/pitch-flagship <industry>` |
 | @Forge | Building the frontend, agent layer and commerce from a brief | subagent `forge` · MCP `webarchitect_squad` with `agent: "forge"` |
 | @Kinetic | Building 3D, spatial, shader and motion work from a brief | subagent `kinetic` · MCP `webarchitect_squad` with `agent: "kinetic"` |
 | @Vanguard | Independent audit after the builders finish | `/audit-site <url>` · subagent `vanguard` · MCP `webarchitect_squad` with `agent: "vanguard"` |

@@ -10,6 +10,12 @@
 ## Use
 - `/architect-site <brief>`: full architecture package, filled DESIGN.md/AGENTS.md, briefs for @Forge/@Kinetic/@Vanguard
 - `/audit-site <url>`: @Vanguard Gates 1–5 scorecard (APPROVED / BLOCKED)
+- `/pitch-flagship <industry>`: 3 escalating concepts (T1 fast ship, T1/T2 dual-stack + spatial, T2/T3 moonshot with a Signature Mechanic) and a ready brief
+
+## New in v2.0
+- Two-Pass Anti-Slop direction (draft, then rewrite away generic AI clichés) and creative verbs: bolder, quieter, distill, choreograph, delight, overdrive, harden
+- Signature Mechanic Rule and frontier catalog (WebGPU path tracing + OpenPBR, 4D Gaussian splat worlds, WebRTC voice co-browsing + WebMCP, on-device MediaPipe / Transformers.js, GPU matter, WebTransport + MoQ, WebXR hands, spatial audio), each with fallbacks
+- Playwright visual self-critique loop: Snapshot Mode (accessibility tree) + Vision Mode (1440px / 390px screenshots); Vanguard anti-slop gate and Planner / Generator / Healer test agents
 - MCP tools: `webarchitect` (brief), `webarchitect_squad` (forge | kinetic | vanguard), `webarchitect_knowledge`, `webarchitect_directory`
 
 ## Agents (raw Markdown)
@@ -22,6 +28,7 @@
 - [future-web-architecture](https://raw.githubusercontent.com/sekhar7377/webarchitect/main/skills/future-web-architecture/SKILL.md): primary 2026–2030 knowledge base
 - [future-web-architecture-directory](https://raw.githubusercontent.com/sekhar7377/webarchitect/main/skills/future-web-architecture-directory/SKILL.md): technology catalog with T1/T2/T3 tiers and verification rule
 - [learn-taste](https://raw.githubusercontent.com/sekhar7377/webarchitect/main/skills/learn-taste/SKILL.md): log design corrections into DESIGN.md
+- [frontier-moonshot-lab](https://raw.githubusercontent.com/sekhar7377/webarchitect/main/skills/frontier-moonshot-lab/SKILL.md): Signature Mechanic Rule, frontier catalog, 5 flagship blueprints
 - [templates/DESIGN.md](https://raw.githubusercontent.com/sekhar7377/webarchitect/main/templates/DESIGN.md), [templates/AGENTS.md](https://raw.githubusercontent.com/sekhar7377/webarchitect/main/templates/AGENTS.md): greenfield project templates
 
 ## Rules for agents
