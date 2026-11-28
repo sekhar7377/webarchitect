@@ -15,7 +15,7 @@
 
 ## New in v3.1
 - Anti-Static-Brochure gate: flagship, studio and showcase builds must install and ship a live GPU hero, a scroll-driven narrative or playground, and 3-tier device scaling (high WebGPU + TSL, mid WebGL 2, low static); @Vanguard Gate 0 returns BLOCKED otherwise
-- Toolchain registry adds the flagship visual stack (three r187 WebGPURenderer + TSL, lenis, gsap, shaders), device tiering, React composition patterns, and on-demand visual MCPs: Shaders MCP (sign-in; may need Pro), 3D AI Studio MCP (credits), 60fps MCP (paid, iOS motion reference)
+- Toolchain registry adds the flagship visual stack (three r187 WebGPURenderer + TSL, lenis, gsap, shaders), device tiering, React composition patterns, and on-demand visual MCPs: Shaders MCP (free account, sign in once), 3D AI Studio MCP (credits), 60fps MCP (paid, iOS motion reference)
 - This site is the proof: Vite + React + Three.js WebGPU/TSL monolith, Live Blueprint Simulator, Agent X-Ray view with a declarative WebMCP form and inspector
 
 ## New in v3.0

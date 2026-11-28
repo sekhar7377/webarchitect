@@ -143,7 +143,7 @@ Always: pause offscreen (`IntersectionObserver`) and in hidden tabs, dispose geo
 ### On-demand visual MCPs for flagships
 | MCP | Connect | Notes |
 |---|---|---|
-| **Shaders MCP** (shaders.com) | `claude mcp add --transport http shaders-mcp https://shaders.com/mcp` or `npx shaders@latest install-mcp` | Search, install and edit WebGPU shader components. Endpoint verified live 2026-11-28 (asks for sign-in: OAuth or API key). Vendor pages disagree on whether MCP access needs a **paid Pro plan**: check before relying on it. Load it for every flagship; it is not in the always-on Core 3 because it needs an account. |
+| **Shaders MCP** (shaders.com) | `claude mcp add --transport http shaders-mcp https://shaders.com/mcp` or `npx shaders@latest install-mcp` | Search, install and edit WebGPU shader components. **Free:** works with a free shaders.com account (confirmed by a real user account, 2026-11-28); you only sign in once (OAuth, or an API key for tools without OAuth). Load it for every flagship. It stays out of the always-on Core 3 only because each user signs in with their own account, and its tools would otherwise sit in context on non-visual work. |
 | **3D AI Studio MCP** | `claude mcp add --transport http 3daistudio https://mcp.3daistudio.com/mcp` (OAuth) | Text/image → GLB models. **Costs credits per generation.** Decimate and compress the GLB (Meshopt/Draco + KTX2) before shipping. Prefer Blender MCP when you need exact control. |
 | **60fps Design MCP** | `https://mcp.60fps.design/mcp` (license key) | **Paid.** A library of real app interaction/motion references (iOS-focused; generates SwiftUI). Use it as motion reference for timing and easing, then implement with GSAP/CSS on the web. |
 
