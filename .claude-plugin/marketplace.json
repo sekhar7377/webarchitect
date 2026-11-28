@@ -1,6 +1,9 @@
 {
   "name": "webarchitect-marketplace",
-  "owner": { "name": "sekhar7377", "url": "https://github.com/sekhar7377" },
+  "owner": {
+    "name": "sekhar7377",
+    "url": "https://github.com/sekhar7377"
+  },
   "metadata": {
     "description": "Dual-stack 2026–2030 future-web architecture, WebGPU 3D, and agentic engineering squad for Claude Code."
   },
@@ -8,9 +11,17 @@
     {
       "name": "web-architect",
       "source": "./",
-      "version": "2.1.0",
-      "description": "4-agent future-web squad (@WebArchitect, @Forge, @Kinetic, @Vanguard) with /architect-site, /audit-site and /pitch-flagship, the 2026–2030 knowledge and frontier-moonshot-lab skills, Two-Pass Anti-Slop direction, a Playwright visual self-critique loop, learn-taste and secret-write guardrail hooks.",
-      "keywords": ["web-architecture", "webmcp", "webgpu", "design-md", "agentic-web", "nextjs", "security"]
+      "version": "3.0.0",
+      "description": "WebArchitect v3: a 4-agent future-web squad (@WebArchitect, @Forge, @Kinetic, @Vanguard) with a verified toolchain & MCP registry, Core 3 MCP bundle (Playwright, Chrome DevTools, Context7), /setup-toolchain, a verified Next.js 16 dual-stack starter, and evals.",
+      "keywords": [
+        "web-architecture",
+        "webmcp",
+        "webgpu",
+        "design-md",
+        "agentic-web",
+        "nextjs",
+        "security"
+      ]
     }
   ]
 }

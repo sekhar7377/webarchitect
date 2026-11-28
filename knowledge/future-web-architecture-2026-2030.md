@@ -179,3 +179,32 @@ Enforce in strict order before directing agents to generate UI:
 - **Live Markdown Negotiation:** `curl -i -H "Accept: text/markdown" https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/`
 - **Gold-Standard `llms.txt`:** `https://docs.stripe.com/llms.txt`, `https://platform.claude.com/llms.txt`, `https://developers.cloudflare.com/llms.txt`, `https://vercel.com/llms.txt`
 - **A2UI & Spatial Web Showcases:** `https://a2ui.org/built-with-a2ui/`, `https://html-in-canvas.dev/docs/browser-support/`, `https://threejsresources.com/showcase/technologies/webgpu`, `https://webkit.org/blog/18621/introducing-spatial-css-a-developer-preview/`
+
+---
+
+## 8. Late-2026 Bleeding-Edge Browser & Labs Radar
+
+> Compiled November 2026. Release numbers and dates for Chrome 155–156, Safari Technology Preview 251–257 and the October 2026 Baseline batch come from release-note summaries and were **not** independently confirmed here. Check `webstatus.dev`, MDN and the vendor release notes before building on any item. Feature-detect everything that is not `[T1]`.
+
+### Newly Baseline `[T1]` (reported October 2026)
+- **CSS Scroll-Driven Animations:** `animation-timeline: scroll()` / `view()` replace scroll-listener JS for reveals, progress bars and parallax. Still respect `prefers-reduced-motion`.
+- **Scoped Custom Element Registries:** two design-system versions (or a third-party widget) can define the same tag name without collisions; important for micro-frontends and embeds.
+- **CSS Typed Arithmetic:** unit-aware math (for example `calc(100vw / 1px)`) turns lengths into unitless numbers for fluid type and scroll-linked values without JS.
+- **Retryable dynamic `import()`:** a failed chunk load can be retried instead of being cached as a permanent failure. Pair it with a retry/backoff wrapper and Skew Protection.
+
+### Progressive enhancements `[T2]` (Chrome 155–156, Safari TP 251–257, reported)
+- **CSS `random()`** (with per-element caching): organic micro-variation (rotation, offsets, hue) with zero JS. The fallback is the un-randomized value.
+- **CSS `corner-shape`** (`squircle`, `bevel`, `scoop`, `notch`): sculpted, architectural edges in place of generic `border-radius`. Already in Chromium since 139; the fallback is plain `border-radius`.
+- **CSS `:navigation-source`, `symbols()`, `margin-trim`, `text-decoration-skip-spaces`, `@supports at-rule()`:** small typographic and navigation-aware refinements. `margin-trim` has been in Safari since 16.4. Use `@supports` gates.
+- **JPEG XL** progressive HDR imagery: serve via `<picture>` with AVIF → WebP → JPEG fallbacks; never as the only source.
+- **WebGPU extensions:** WGSL `fragment_depth`, `display-p3-linear` wide-gamut canvases, subgroups (faster on-device ML and reductions), multi-draw indirect (GPU-driven scenes). Check `adapter.features` before requesting each one.
+- **WebTransport:** custom headers on CONNECT and `getStats()` observability for live multiplayer / MoQ media. Keep a WebSocket fallback.
+
+### Horizon `[T3]` for cross-browser reliance (2027–2028)
+Several of these already ship in Chromium, so use them **now as `[T2]` enhancements** with fallbacks. They become `[T1]` only when all engines ship them.
+- **CSS `if()`** (Chrome 137+), **`@function`** custom functions (Chrome 139+), **Customizable `<select>`** (`appearance: base-select`, Chrome 135+), **`grid-lanes`** native masonry (Safari TP; syntax still settling).
+- **WCAG 3.0** perceptual legibility (APCA-style contrast): design to WCAG 2.2 AA today and track the 3.0 drafts. Candidate Recommendation and Final dates are projections, not commitments.
+- **Google Labs signals:** *Disco GenTabs* (users and agents remix pages into new views: a clean semantic DOM and complete JSON-LD decide whether your content survives the remix); *Stitch Loop* (continuous automated security / latency / a11y PRs, so keep CI strict enough to reject bad automated PRs).
+- **DeepMind Genie 3** (playable generated worlds) and **Adobe Project Hands On** (direct-manipulation AI handles): research previews. Prototype with them; never make them a production dependency.
+
+**Radar rule:** a `[T2]`/`[T3]` item enters a client build only with (1) feature detection, (2) a tested fallback, (3) a line in the Architecture Package naming the fallback, and (4) a @Vanguard check of the fallback path in a browser without the feature.

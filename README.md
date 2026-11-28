@@ -6,6 +6,14 @@ It works as a **Claude Code plugin**, and in **Codex, Google Antigravity, Cursor
 
 → Website: https://sekhar7377.github.io/webarchitect/ · Agent index: [`llms.txt`](https://sekhar7377.github.io/webarchitect/llms.txt)
 
+### New in v3.0 — Autonomous Toolchain, Global Labs & Hidden Primitives Edition
+- **[`toolchain-and-mcp-registry`](skills/toolchain-and-mcp-registry/SKILL.md) skill:** a token-discipline law (3 always-on MCPs, CLI-first, specialist MCPs only when the brief needs them), a matrix of MCP servers and companion studio apps (Figma, shadcn, Storybook, 21st.dev, Blender, Unity, Neon, Supabase, Stitch, Rive, Unicorn Studio…), and exact `npm install` prescriptions per website skin. Every package name was checked against the npm registry; fast-moving commands are marked *(verify)*.
+- **Core 3 MCP bundle in [`.mcp.json`](.mcp.json):** Playwright (`--isolated`), Chrome DevTools (`--isolated --no-usage-statistics`, input tools trimmed) and Context7. Not `--slim`: on chrome-devtools-mcp 1.14 that mode keeps only 3 tools and drops the performance and memory tools the squad needs.
+- **`/setup-toolchain <brief>`:** prints the exact `npm i` lines and `claude mcp add` commands for the project and scaffolds `DESIGN.md` + `AGENTS.md`. It prints commands for you to review; it doesn't run them.
+- **Section 5.5 Auto-Install & MCP Provisioning Manifest** in every Architecture Package.
+- **Agents:** @Forge uses Context7 before touching fast-moving APIs, keeps touch-native scroll and split web fonts, and checks LCP/console/network in Chrome DevTools before handoff. @Kinetic puts TSL compute shaders first and uses Paper Shaders, Rive ViewModel + GSAP, and Blender MCP for meshes. @Vanguard adds **Anti-Hallucination Visual Proof** (its own screenshots and traces; it never accepts "looks good") and can now reach the MCP browser tools while staying unable to edit files.
+- **Late-2026 Browser & Labs Radar** in the knowledge base: newly Baseline features, `[T2]` enhancements (CSS `random()`, `corner-shape`, JPEG XL, WebGPU extensions) and `[T3]` horizon items, each with a fallback rule.
+
 ### New in v2.1 — Verified Toolchain Milestone
 - **[`starters/nextjs-dual-stack/`](starters/nextjs-dual-stack/):** a built and tested **Next.js 16.4.6** reference site. `proxy.ts` Markdown negotiation (`Vary: Accept`, `x-markdown-tokens`), complete Product JSON-LD, `/.well-known/mcp` manifest, zod-validated and rate-limited `/api/mcp/search`, a declarative WebMCP contact form that a person must submit, and a WebGPU → WebGL 2 → SVG poster hero. A Playwright agent-readiness suite (15 tests, desktop + mobile) checks all of it.
 - **[`.mcp.json`](.mcp.json):** bundles the Playwright MCP server (`--isolated`) so the visual self-critique loop works out of the box.
@@ -27,12 +35,14 @@ It works as a **Claude Code plugin**, and in **Codex, Google Antigravity, Cursor
 /plugin marketplace add sekhar7377/webarchitect
 /plugin install web-architect@webarchitect-marketplace
 ```
-Adds the 4 agents, two slash commands, three skills and two guardrail hooks. Start with:
+Adds the 4 agents, four slash commands, five skills, two guardrail hooks and the Core 3 MCP servers (Playwright, Chrome DevTools, Context7; you approve them first). Start with:
 ```text
+/setup-toolchain A portfolio site for a film studio with a 3D poster gallery
 /architect-site A portfolio site for a film studio with a 3D poster gallery
 /audit-site http://localhost:3000
 ```
 - **`/architect-site <brief>`**: @WebArchitect produces the 6-section package, fills `DESIGN.md` and `AGENTS.md` from the templates for new projects, and writes the @Forge / @Kinetic briefs and the @Vanguard contract.
+- **`/setup-toolchain <brief>`**: prints the exact `npm i` and `claude mcp add` commands for the build (Section 5.5 manifest) and scaffolds `DESIGN.md` + `AGENTS.md`; you review and run the commands.
 - **`/audit-site <url> [manifest]`**: @Vanguard runs Gates 1–5 independently and ends with a strict `APPROVED` / `BLOCKED` scorecard.
 - **`/pitch-flagship <industry or brief>`**: three escalating concepts for a client pitch, with safety notes and a ready dispatch brief for the chosen tier.
 
@@ -88,10 +98,11 @@ Builders never certify their own work; only @Vanguard approves.
 ## What's inside
 - [`.claude-plugin/`](.claude-plugin/): `plugin.json` and `marketplace.json` for Claude Code.
 - [`agents/`](agents/): `web-architect.md`, `forge.md`, `kinetic.md`, `vanguard.md`.
-- [`commands/`](commands/): `/architect-site`, `/audit-site`, `/pitch-flagship`.
+- [`commands/`](commands/): `/architect-site`, `/setup-toolchain`, `/audit-site`, `/pitch-flagship`.
 - [`skills/`](skills/):
   - `future-web-architecture/` — **the primary knowledge base** as a skill (generated from [`knowledge/future-web-architecture-2026-2030.md`](knowledge/future-web-architecture-2026-2030.md), identical text).
   - `future-web-architecture-directory/` — the technology directory: every item **T1** (ship today), **T2** (progressive, with fallback) or **T3** (2027–2030), plus a **verification rule** for fast-moving facts.
+  - `toolchain-and-mcp-registry/` — what the squad installs and connects: token-discipline law, MCP + companion-app matrix, verified `npm install` prescriptions by skin.
   - `learn-taste/` — logs design corrections from real builds into the project's `DESIGN.md` Do/Don't rules.
   - `frontier-moonshot-lab/` — Signature Mechanic Rule, frontier `[T2]/[T3]` catalog with fallback chains, 5 flagship blueprints.
 - [`hooks/`](hooks/): guardrail hooks (see below).
@@ -107,7 +118,7 @@ The six sections of every package: 1. Executive verdict & dual-stack map · 2. S
 - **`PostToolUse` → [`lint-design-md.mjs`](hooks/scripts/lint-design-md.mjs):** only for files named `DESIGN.md`: checks YAML frontmatter syntax and raw hex colors, and runs `npx --no-install @google/design.md lint` only if that package is already installed (it never downloads anything).
 
 ### What `.mcp.json` starts
-Enabling the plugin offers to start **one** MCP server: `npx -y @playwright/mcp@latest --isolated` (a browser with a throwaway profile, so your logins and cookies are never exposed). **Inspect `.mcp.json` before you approve it.** Playwright's `browser_run_code_unsafe` tool runs arbitrary code, equivalent to remote code execution: approve it call by call, never auto-allow it, and never use it in a repo you don't trust. `--allowed-origins` narrows where the browser goes but is not a security boundary.
+Enabling the plugin offers to start **three** MCP servers, all through `npx`: Playwright and Chrome DevTools, each with `--isolated` (a browser with a throwaway profile, so your logins and cookies are never exposed; Chrome DevTools also has usage statistics turned off), and Context7 (documentation lookup; it sends your library and doc queries to context7.com). The Chrome DevTools performance tools can look up public CrUX field data for the URL you test, which sends that URL to Google; use `--no-performance-crux` for private staging URLs. **Inspect `.mcp.json` before you approve it.** Playwright's `browser_run_code_unsafe` and Chrome DevTools' `evaluate_script` tools run arbitrary code, and `browser_run_code_unsafe` is equivalent to remote code execution: approve it call by call, never auto-allow it, and never use it in a repo you don't trust. `--allowed-origins` narrows where the browser goes but is not a security boundary.
 
 Hooks execute code on your machine. **Read them before installing, and re-check them before enabling plugin auto-updates**, as you should with any plugin.
 

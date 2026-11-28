@@ -12,6 +12,7 @@ const read = (p) => readFileSync(join(root, p), "utf8");
 const AGENT = read("agents/web-architect.md");
 const DIRECTORY = read("skills/future-web-architecture-directory/SKILL.md");
 const KNOWLEDGE = read("knowledge/future-web-architecture-2026-2030.md");
+const TOOLCHAIN = read("skills/toolchain-and-mcp-registry/SKILL.md");
 const SQUAD = Object.fromEntries(["forge", "kinetic", "vanguard"].map((n) => [n, read(`agents/${n}.md`)]));
 const TEMPLATES = { "DESIGN.md": read("templates/DESIGN.md"), "AGENTS.md": read("templates/AGENTS.md") };
 const VERSION = JSON.parse(read("package.json")).version;
@@ -62,12 +63,18 @@ const tools = [
     description: "Return only the future-web technology directory (maturity tiers, agentic protocols, 3D/motion skins, native CSS, on-device AI, compute placement, security, performance, accessibility, craft). Use to look up the right technology for one layer.",
     inputSchema: { type: "object", properties: {} },
   },
+  {
+    name: "webarchitect_toolchain",
+    description: "Return the toolchain & MCP registry: token-discipline law (Core 3 MCPs, CLI-first), verified MCP/companion-app matrix, and npm install prescriptions by website skin. Use when deciding what to install or which MCP servers to connect for a website build.",
+    inputSchema: { type: "object", properties: {} },
+  },
 ];
 const prompts = [{ name: "webarchitect", description: "Act as WebArchitect on a website brief.", arguments: [{ name: "brief", description: "Website idea or client brief", required: false }] }];
 const resources = [
   { uri: "webarchitect://agent", name: "WebArchitect instructions", mimeType: "text/markdown" },
   { uri: "webarchitect://knowledge", name: "Future-web architecture knowledge base 2026–2030", mimeType: "text/markdown" },
   { uri: "webarchitect://directory", name: "Future-web architecture directory", mimeType: "text/markdown" },
+  { uri: "webarchitect://toolchain", name: "Toolchain & MCP registry", mimeType: "text/markdown" },
   { uri: "webarchitect://templates/DESIGN.md", name: "Project template: DESIGN.md", mimeType: "text/markdown" },
   { uri: "webarchitect://templates/AGENTS.md", name: "Project template: AGENTS.md", mimeType: "text/markdown" },
 ];
@@ -92,6 +99,7 @@ function handle(msg) {
       }
       if (n === "webarchitect_knowledge") return { content: [{ type: "text", text: KNOWLEDGE }] };
       if (n === "webarchitect_directory") return { content: [{ type: "text", text: DIRECTORY }] };
+      if (n === "webarchitect_toolchain") return { content: [{ type: "text", text: TOOLCHAIN }] };
       throw { code: -32602, message: `unknown tool: ${n}` };
     }
     case "prompts/list": return { prompts };
@@ -101,7 +109,7 @@ function handle(msg) {
     }
     case "resources/list": return { resources };
     case "resources/read": {
-      const text = { "webarchitect://agent": AGENT, "webarchitect://knowledge": KNOWLEDGE, "webarchitect://directory": DIRECTORY,
+      const text = { "webarchitect://agent": AGENT, "webarchitect://knowledge": KNOWLEDGE, "webarchitect://directory": DIRECTORY, "webarchitect://toolchain": TOOLCHAIN,
         "webarchitect://templates/DESIGN.md": TEMPLATES["DESIGN.md"], "webarchitect://templates/AGENTS.md": TEMPLATES["AGENTS.md"] }[params.uri] ?? null;
       if (text === null) throw { code: -32602, message: `unknown resource: ${params.uri}` };
       return { contents: [{ uri: params.uri, mimeType: "text/markdown", text }] };

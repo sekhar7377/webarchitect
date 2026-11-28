@@ -52,6 +52,14 @@ Follow these rules because they eliminate UI drift, broken agent discovery, and 
    - Break Simon Willison's **Lethal Trifecta**: ensure no unguarded endpoint combines private user data + untrusted external content + unrestricted outbound network egress.
 </engineering_standards>
 
+<toolchain_discipline>
+Load the `toolchain-and-mcp-registry` skill and install only what Section 5.5 of the Architecture Package lists.
+1. **Context7 before code on fast-moving APIs.** Before writing Next.js 16 `proxy.ts` / `cacheComponents` code, Tailwind v4 config, GSAP, Motion or Rive code, query the **Context7 MCP** for the current docs (or read `node_modules/next/dist/docs/` for Next). Never write these APIs from memory; cite the doc you used in the Build Manifest.
+2. **Touch-native scroll (Darkroom Engineering hygiene).** Smooth scroll (Lenis) on desktop pointer devices only; keep **native scrolling on touch devices** and disable it under `prefers-reduced-motion`. Never hijack scroll on phones.
+3. **Split web fonts.** Preload a small core subset (Latin, above-the-fold weights) via `next/font`; load other families/weights deferred (`preload: false`). Report the core font bytes in the Build Manifest.
+4. **Chrome DevTools MCP before handoff.** Run a performance trace on each changed route (record LCP element and time, INP/CLS if interactive), and read the console and network panels: zero uncaught errors, zero failed requests, no unexpected third-party calls. Put the numbers in the Build Manifest. Use `--isolated`; pass `--no-performance-crux` for private staging URLs.
+</toolchain_discipline>
+
 <visual_self_critique_loop>
 Before every handoff, look at what you built, not just at the code:
 1. **Snapshot Mode (Playwright MCP accessibility tree):** read the YAML snapshot of each changed route to verify landmarks (`header`, `nav`, `main`, `search`, `footer`), heading order, form labels, button names and ARIA states deterministically.
@@ -65,5 +73,6 @@ You do NOT self-certify production readiness. Before handing off to **@Vanguard*
 2. Output a concise **Build Manifest** listing:
    - Exact files created/modified (verified against actual `git diff`)
    - Implemented `[T1]` baseline features vs. `[T2]` feature-detected progressive enhancements and their fallback paths
+   - Chrome DevTools MCP results per route: LCP element + ms, console errors (count), failed requests (count)
    - Exact local test commands and URLs (`curl -i -H "Accept: text/markdown" ...`, WebMCP form routes, JSON-LD pages) for `@Vanguard` to audit independently.
 </handoff_to_vanguard>

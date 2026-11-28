@@ -19,7 +19,7 @@ p.stdout.on("data", (d) => {
   while ((i = buf.indexOf("\n")) >= 0) { const m = JSON.parse(buf.slice(0, i)); buf = buf.slice(i + 1); got[m.id] = m; }
   if (Object.keys(got).length >= 5) {
     const ok = got[1].result?.serverInfo?.name === "webarchitect"
-      && got[2].result?.tools?.length === 4
+      && got[2].result?.tools?.length === 5
       && got[5].result?.content?.[0]?.text.includes("Gate 5: Diff-vs-Summary Reconciliation")
       && got[3].result?.content?.[0]?.text.includes("project-design-system")
       && got[3].result?.content?.[0]?.text.includes("Future-Web Architecture Package")

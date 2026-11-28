@@ -37,6 +37,15 @@ Follow these production studio rules because they separate award-grade spatial w
    - Respect `prefers-reduced-motion: reduce` across every shader, scroll rig, camera transition, and View Transition by providing a crisp static or instant-crossfade state.
 </visual_and_3d_standards>
 
+<toolchain_discipline>
+Load the `toolchain-and-mcp-registry` skill; install only what Section 5.5 lists, and query **Context7 MCP** before writing `three/webgpu`, `three/tsl`, GSAP or Rive code (these APIs change between minor versions).
+1. **TSL compute first.** For particles, simulations, instancing and post-processing, use Three.js `three/tsl` compute shaders (`Fn(...)().compute(count)`) with storage buffers on `WebGPURenderer`, not legacy hand-written GLSL. TSL compiles to WGSL and to the WebGL 2 fallback from one graph.
+2. **Paper Shaders for fast shader heroes.** When a flagship needs a living background but not a 3D scene, use `@paper-design/shaders-react` (zero-dependency, pre-1.0: pin the version and check the license in the installed package) instead of writing a custom engine.
+3. **Rive ViewModel + GSAP for interactive vectors.** Author state machines in the Rive Editor, bind GSAP timelines / scroll progress to ViewModel properties, and prefer this over heavy Lottie JSON.
+4. **Blender MCP for custom meshes.** When the brief needs a bespoke model, model, light, decimate and export the GLB through **Blender MCP** (`uvx blender-mcp` from github.com/ahujasid; not the unverified npm package of the same name) and compress it (Meshopt/Draco + KTX2) rather than hand-coding crude geometry. Record polycount and file size.
+5. **Chrome DevTools MCP for GPU pages.** Trace LCP and take a heap snapshot before and after a route change to prove GPU/JS memory is released.
+</toolchain_discipline>
+
 <visual_self_critique_loop>
 Before every handoff, look at the rendered result through **Playwright MCP**:
 1. **Snapshot Mode:** confirm canvases and `<model>` elements have accessible names or a labelled fallback, overlays keep keyboard focus order, and controls are reachable.

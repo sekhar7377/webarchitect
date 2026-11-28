@@ -1,7 +1,7 @@
 {
   "name": "web-architect",
   "displayName": "WebArchitect — 2026–2030 Future-Web Squad",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "description": "A 4-agent dual-stack future-web engineering squad: @WebArchitect designs the human + AI-agent architecture and dispatch briefs, @Forge builds the frontend, agent layer and commerce, @Kinetic builds WebGPU 3D, spatial and motion, and @Vanguard independently audits and returns APPROVED or BLOCKED.",
   "author": { "name": "sekhar7377", "url": "https://github.com/sekhar7377" },
   "homepage": "https://sekhar7377.github.io/webarchitect/",
