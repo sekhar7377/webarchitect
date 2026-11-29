@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // v4 verification suite (zero dependencies). Run: node scripts/verify-v4.mjs [--require-typecheck]
 //  1. node --check on every .mjs (server, lib, hooks, scripts)
-//  2. MCP smoke test of all 9 tools, incl. recommend_stack (5 archetypes), get_recipe (list + 6 recipes),
+//  2. MCP smoke test of all 9 tools, incl. recommend_stack (5 archetypes), get_recipe (list + 7 recipes),
 //     get_cinematography (4 presets) and lint_architecture
 //  3. A deliberately broken project fed to lint_architecture AND the PostToolUse hook: every rule must fire
 //  4. Clean code (recipes, site/, starter) must lint with zero errors; skill <-> data numbers must match
-//  5. Strict TypeScript type-check of all 6 recipes against real installed packages
+//  5. Strict TypeScript type-check of all 7 recipes against real installed packages
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -95,7 +95,7 @@ try {
 
   const index = JSON.parse(readFileSync(join(root, "recipes/index.json"), "utf8"));
   const ids = index.recipes.map((r) => r.id);
-  ok(ids.length === 6, `recipes/index.json lists 6 recipes`);
+  ok(ids.length === 7, `recipes/index.json lists 7 recipes`);
   for (const archetype of ["flagship", "industrial-3d", "ecommerce", "saas", "portfolio"]) {
     const r = JSON.parse(textOf(await call("recommend_stack", { archetype, commerce: archetype === "ecommerce" })));
     ok(r.npm_install?.startsWith("npm i") && r.recipes.every((x) => ids.includes(x)) && PRESETS[r.preset] && r.mcp_servers.length >= 3 && r.forbidden.length >= 5 && r.device_tiers.low,
@@ -104,7 +104,7 @@ try {
   ok((await call("recommend_stack", { archetype: "spaceship" })).error?.code === -32602, "recommend_stack rejects an unknown archetype");
 
   const listed = JSON.parse(textOf(await call("get_recipe", { id: "list" })));
-  ok(listed.recipes.length === 6, "get_recipe list returns the index");
+  ok(listed.recipes.length === 7, "get_recipe list returns the index");
   for (const r of index.recipes) {
     const src = textOf(await call("get_recipe", { id: r.id }));
     ok(src.includes(readFileSync(join(root, r.file), "utf8").trim().slice(0, 400)) && src.length > 1500, `get_recipe ${r.id} returns the real file`);
@@ -189,7 +189,7 @@ const typecheck = (modules, project) => {
 const siteModules = join(root, "site/node_modules"), nextModules = join(root, "starters/nextjs-dual-stack/node_modules");
 if (existsSync(tsc) && existsSync(siteModules) && existsSync(nextModules)) {
   const a = typecheck(siteModules, "tsconfig.json");
-  ok(a.status === 0, "tsc --strict: 5 React / three recipes", (a.stdout + a.stderr).trim());
+  ok(a.status === 0, "tsc --strict: 6 React / three recipes", (a.stdout + a.stderr).trim());
   const b = typecheck(nextModules, "tsconfig.next.json");
   ok(b.status === 0, "tsc --strict: next16-markdown-proxy against next 16", (b.stdout + b.stderr).trim());
 } else if (requireTypecheck) {

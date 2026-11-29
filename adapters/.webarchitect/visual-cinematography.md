@@ -74,7 +74,7 @@ A build containing any of these is rejected by @Vanguard:
 2. Unmotivated floating blobs or orbs that represent nothing in the product.
 3. A generic row of 3 icon cards / bento grid as the main story.
 4. Copy buttons absolutely positioned over code (use a two-row code card).
-5. A text-only flagship hero: flagships ship a live mechanic (see the `tsl-monolith-hero`, `tsl-compute-flowfield` and `scroll-camera-rail` recipes).
+5. A text-only flagship hero: flagships ship a live mechanic (see the `tsl-monolith-hero`, `soft-body-pebble-hero`, `tsl-compute-flowfield` and `scroll-camera-rail` recipes).
 6. Default FOV 75 and default grey `MeshStandardMaterial`.
 7. Pure `#000` / `#fff` backgrounds with no tonal depth; raw hex in components.
 8. Linear or bounce easing on architectural motion.
@@ -84,3 +84,43 @@ A build containing any of these is rejected by @Vanguard:
 2. `get_cinematography { preset }` → paste the numbers into `DESIGN.md` tokens.
 3. `get_recipe { id }` → adapt the real recipe; set FOV, lights and materials from the preset.
 4. `lint_architecture` + screenshots at 1440×900 and 390×844 before hand-off.
+
+## 7. Signature motion craft (how award-level heroes actually move)
+Learned from rebuilding a Red Dot "Agency of the Year" hero frame by frame. Recipe: `soft-body-pebble-hero`.
+
+### 7.1 Study the reference before writing code
+1. Cut the reference into contact sheets: `ffmpeg -ss <start> -t <secs> -i ref.mp4 -vf "fps=4,crop=W:H:X:Y,scale=200:-1,tile=8x3" -frames:v 1 sheet.jpg`. Use 2 fps for the overall story, 7.5-10 fps for pops and transitions.
+2. Write the motion down as rules before coding: what starts it, the timings in seconds, where it overshoots, what changes while the object is small or hidden, the camera speed. Every rule becomes one function.
+3. Separate the object's roles: most references have a slow **body** (breathes, drifts) and fast **accents** (flicker, pop). If everything moves at one speed it reads as a screensaver.
+
+### 7.2 Timing and easing toolkit
+- **Spring overshoot:** `easeOutBack(x, s) = 1 + (s+1)(x-1)^3 + s(x-1)^2`. s = 1.4 soft, 2.2 agency, 4 cartoon. Use for pops, bursts and reveals of objects, never for text or layout.
+- **Pop cycle** (one living element, u = 0..1 over 3.2-5s): inflate 17% with easeOutBack, sag 55% (`1 - 0.22*smoothstep`), deflate 28%. Stagger with random period and offset per element.
+- **Intro burst:** start at about 7% scale, breathe for 0.7s (`1 + 0.15*sin(t*9)`), then burst with easeOutBack(s = 1.9) over 0.45s. The pause before the burst is what makes it feel intentional.
+- **Squash and stretch:** derive stretch from growth velocity, not time. Clamp it (-0.12..0.3) and lerp it (0.25 per frame) so it never jitters. Keep volume roughly constant: stretch one axis, thin the others by about 30% of the stretch.
+- **Hidden swaps:** change material, colour or content only at the smallest or most hidden moment of a cycle. A visible swap reads as a glitch.
+- **Ambient tumble:** whole-object rotation of 0.1-0.25 rad/s at most, with low-amplitude sines on the other axes. Pointer lean is eased (`x += (target - x) * 0.04`), never 1:1.
+
+### 7.3 Soft bodies without physics
+- Pass every element's live sphere (centre + radius) to the shader as a `uniform vec4[N]` once per frame.
+- In the vertex shader, for each neighbour: contact plane at `L * ri / (ri + rj)`. Push any vertex beyond it back onto the plane with a soft quadratic knee (k = 0.08), bend the normal toward the plane, and darken the crease (AO 0.38 to 1). Flat contact faces and dark seams are what sell "soft and squashed".
+- Add a living surface wobble: two moving sine fields with amplitude 0.022 along the normal.
+- Inject into `MeshPhysicalMaterial` with `onBeforeCompile` (replace `#include <begin_vertex>` / `#include <color_fragment>`). This keeps the PBR lighting, tone mapping and environment reflections. Never hand-write a lighting model for a hero.
+
+### 7.4 Colour that feels premium
+- **One hue per element, never repeated at once.** Keep a `Set` of materials in use; a swapping element picks only from free colours. Palette size must exceed element count (24+ for 26 elements).
+- **Liquid petal flow:** domain-warp the surface position 3 times through sines, then mix a deep shade (lightness × 0.55), the true colour, and a light shade (lightness + 0.22) of the SAME hue. Rainbow mixes look cheap; tonal flow looks like silk, petals or lacquer.
+- **Finishes carry luxury more than hue:** gloss (clearcoat 1, roughness 0.14), silk (roughness 0.32, sheen 0.6) and velvet (roughness 0.7, sheen 1). Mix all three in one composition.
+- **Light:** neutral key light plus a warm sun (#ffd7a8), a blush rim and a weak cool fill. Saturated coloured lights tint every colour and kill uniqueness.
+- **Palette source:** ask the client for 3-5 mood images (Pinterest boards work) and sample 24-30 colours from them, named after what they are (gerbera yellow, plum petal). Store them as DESIGN.md tokens.
+
+### 7.5 Faces and people in 3D
+- Crop tight to the face (eyes about 40% from the top, face about 80% of the frame) and add a soft elliptical alpha vignette (Gaussian blur ~10% of the size).
+- Sample the cheek colour as the pebble base colour, so the face edge disappears into the surface.
+- Project from the front (`uv = position.xy * 0.95 + 0.5`) with a mask from `normal.z` (smoothstep 0.45-0.8). No circular windows and no stickers.
+- Faces should be a minority (about 25-30%) so they read as discoveries, not a grid of avatars. Use generated or consented photos only.
+
+### 7.6 Verify motion like a film editor
+- Fake the clock in Playwright (`addInitScript` overrides `performance.now` and `requestAnimationFrame`), step to exact times (0.5, 1.0, 1.6, 3, 6s) and screenshot each one. Compare against the reference contact sheet at the same times.
+- Software renderers are slow: take screenshots with `page.screenshot({ clip: boundingBox })` and a long timeout.
+- Ship checklist: DPR ≤ 1.5, loop paused offscreen and in hidden tabs, a still frame for reduced motion, lighter mesh on coarse pointers, everything disposed.
